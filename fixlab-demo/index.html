@@ -284,7 +284,8 @@ footer h4{color:#fff;font:600 15px Sora;margin:0 0 12px}footer p{margin:6px 0}fo
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.rc.xl{grid-row:span 1}}
 @media(max-width:960px){.hero .wrap,.promise .wrap,.fq,.visit{grid-template-columns:1fr}.bk{grid-template-columns:1fr}.ticket{order:2}.links{display:none}nav .btn{margin-left:auto}.stage{height:480px;min-height:0}.proc{grid-template-columns:1fr 1fr}.proc:before{display:none}footer .wrap{grid-template-columns:1fr 1fr}.t3{display:none}}
 @media(max-width:600px){.fx{grid-template-columns:1fr;gap:12px}.dia{max-width:330px;margin:0 auto}.panel{height:auto;min-height:620px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles.big{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{font-size:12.5px;padding:12px 4px}.tile .pic,.tile .art.pic{height:62px}.big .tile .pic{height:100px}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.f2{grid-template-columns:1fr}.t1,.t2{display:none}.hero{padding-top:100px}.bento{grid-template-columns:1fr}.rc.xl,.rc.w{grid-column:auto}.rc.w{flex-direction:column;align-items:flex-start}.rc.w .art{width:110px;height:110px}.proc{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.stage{height:420px}nav{padding-left:16px}.prog i{width:16px}.prog i.cur{width:28px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.hero .lead,.cta,.proof{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rv,.hero h1 .w,.hero .lead,.cta,.proof{animation:none!important;transition:none!important;opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.aur i{animation-duration:90s!important}}
+@media(hover:none){.hs span{opacity:1;transform:translate(-50%,0);font-size:11px;padding:3px 9px}.hs{animation-delay:0s}.tile:active,.rc:active,.btn:active{transform:scale(.96)}}
 </style>
 </head>
 <body>
@@ -494,7 +495,7 @@ SP.classList.toggle('on',st.step==5)}
 function confetti(){const c=document.createElement('div');c.className='confetti';const cs=['#d4ff3a','#3d5cff','#8b5cff','#3fd0ff','#fff'];c.innerHTML=[...Array(48)].map(()=>`<i style="left:${Math.random()*100}%;background:${cs[Math.random()*5|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');P.append(c)}
 function render(){
 ticket();const s=st.step;
-if(s==5){P.innerHTML=`<div class="sc done"><div class="ring"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You're booked in.</h3><p>We'll have the part for your ${st.model} ready for ${when()}. A confirmation text and email are on their way.</p><button type="button" class="btn b1" data-a="reset">Book another repair</button><p class="note">Demo only. No booking was sent.</p></div>`;if(!RM)confetti();return}
+if(s==5){P.innerHTML=`<div class="sc done"><div class="ring"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You're booked in.</h3><p>We'll have the part for your ${st.model} ready for ${when()}. A confirmation text and email are on their way.</p><button type="button" class="btn b1" data-a="reset">Book another repair</button><p class="note">Demo only. No booking was sent.</p></div>`;confetti();return}
 let body='';
 if(s==0)body=`<div class="tiles big">${Object.keys(D).map((b,i)=>tile(i,st.brand==b,`data-b="${b}"`,dev(kind(b,D[b][0]),bcol[b]),b,D[b].length+' models')).join('')}</div>`;
 if(s==1)body=`<div class="tiles">${D[st.brand].map((m,i)=>tile(i,st.model==m,`data-m="${i}"`,dev(kind(st.brand,m),mcol(st.brand,m)),m)).join('')}</div>`;
@@ -504,7 +505,7 @@ if(s==4)body=`<div class="f2"><div class="fld"><label for="n">Full name</label><
 P.innerHTML=`<div class="sc ${dir}"><div class="ptop">${s?`<button type="button" class="back" data-a="back" aria-label="Back">${I('left')}</button>`:''}<small>Step ${s+1} of 5</small><div class="prog">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''} ${i==s?'cur':''}"></i>`).join('')}</div></div><h3>${titles[s]}</h3>${body}${s<4?`<p class="hint">${I('check')}${s==2?'Tap the broken part on your phone, or pick from the list':'Tap a choice to continue'}</p>`:''}</div>`;dir='';
 if(s==4&&FINE)setTimeout(()=>P.querySelector('#n')?.focus({preventScroll:true}),350);
 }
-const next=t=>{P.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',x==t||(t.dataset.x!=null&&x.dataset.x==t.dataset.x)));t.classList.add('pick');ticket();setTimeout(()=>{st.step++;render()},RM?0:320)};
+const next=t=>{P.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',x==t||(t.dataset.x!=null&&x.dataset.x==t.dataset.x)));t.classList.add('pick');ticket();setTimeout(()=>{st.step++;render()},320)};
 P.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.b){if(st.brand!=d.b)st.model='';st.brand=d.b;return next(t)}
 if(d.m){st.model=D[st.brand][+d.m];return next(t)}
@@ -595,7 +596,7 @@ let mx=0,my=0,tx=0,ty=0;stage.addEventListener('pointermove',e=>{const b=stage.g
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;RD.setSize(w,h,false);C.aspect=w/h;C.position.z=w<520?18:15;C.updateProjectionMatrix()};const ro=new ResizeObserver(fit);ro.observe(stage);fit();
 let vis=true;const vo=new IntersectionObserver(e=>{vis=e[0].isIntersecting});vo.observe(stage);
 const clk=new THREE.Clock();
-(function loop(){requestAnimationFrame(loop);if(!vis)return;const el=clk.getElapsedTime(),t=RM?9:el%T;
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const el=clk.getElapsedTime(),t=el%T;
 setStage(stages.findIndex(s=>t>=s[0]&&t<s[1]));
 const e=ez(sg(t,1.6,3.2))-ez(sg(t,6.2,7.8));
 back.position.z=-.17-e*1.7;bat.position.z=-.06-e*.95;board.position.z=-.07-e*.35;frame.position.z=0;
