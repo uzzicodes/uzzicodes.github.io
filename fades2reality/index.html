@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fades2Reality · Barbers, Hereford</title>
+<meta name="description" content="Fades2Reality, barbers on Maylord Street, Hereford. Fades, beard work, head shaves and kids cuts. Walk-ins welcome, open 7 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b0d12; --night-2:#11141b; --ivory:#efe7d8; --ivory-dim:rgba(239,231,216,.62);
+  --brass:#c9a46a; --brass-hi:#ecd3a1; --wine:#7d1f2b; --navy:#1d2f55;
+  --glass:rgba(255,255,255,.055); --glass-edge:rgba(255,255,255,.14);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--night);color:var(--ivory);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brass-hi);outline-offset:4px;border-radius:4px}
+.serif{font-family:'Bodoni Moda',Georgia,serif}
+
+/* living background: slow aurora + grain */
+.aurora{position:fixed;inset:-20vmax;z-index:-2;filter:blur(80px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:55vmax;height:55vmax;left:5%;top:0;background:radial-gradient(circle,var(--wine),transparent 65%);animation:drift1 26s var(--ease) infinite alternate}
+.aurora i:nth-child(2){width:60vmax;height:60vmax;right:0;top:20%;background:radial-gradient(circle,var(--navy),transparent 65%);animation:drift2 32s var(--ease) infinite alternate}
+.aurora i:nth-child(3){width:35vmax;height:35vmax;left:40%;bottom:0;background:radial-gradient(circle,rgba(201,164,106,.55),transparent 65%);animation:drift1 22s var(--ease) infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-14vmax,-8vmax) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* glass primitive */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  border:1px solid var(--glass-edge);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.glass.in::before{animation:sheen 1.6s .3s var(--ease) forwards}
+@keyframes sheen{to{transform:translateX(120%)}}
+
+/* progress hairline */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--wine),var(--brass-hi),var(--navy));z-index:50}
+
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;width:min(1100px,calc(100% - 32px));
+  display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 24px;border-radius:999px}
+.mark{font-family:'Bodoni Moda';font-size:1.25rem;letter-spacing:.02em}
+.mark em{color:var(--brass);font-style:italic}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.88rem;color:var(--ivory-dim)}
+nav ul a{transition:color .3s}nav ul a:hover{color:var(--ivory)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.02em;transition:transform .5s var(--ease),background .4s,box-shadow .5s}
+.btn-brass{background:linear-gradient(135deg,var(--brass-hi),var(--brass));color:#1b1408;box-shadow:0 10px 30px -10px rgba(201,164,106,.6)}
+.btn-brass:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(201,164,106,.8)}
+.btn-glass{border:1px solid var(--glass-edge);background:rgba(255,255,255,.04);backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;padding:130px max(6vw,24px) 60px;max-width:1300px;margin:0 auto;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+.kicker::before{content:"";width:36px;height:1px;background:var(--brass)}
+.hero h1{font-family:'Bodoni Moda';font-weight:400;font-size:clamp(3.2rem,8.2vw,7.4rem);line-height:.98;letter-spacing:-.02em;margin:26px 0 28px}
+.hero h1 em{font-style:italic;color:var(--brass-hi)}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line > span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.loaded .line > span{transform:none}
+.loaded .line:nth-child(2) > span{transition-delay:.12s}
+.loaded .line:nth-child(3) > span{transition-delay:.24s}
+.hero p{max-width:440px;color:var(--ivory-dim);font-size:1.08rem;margin-bottom:36px}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.loaded .fade-up{opacity:1;transform:none}
+.loaded .d1{transition-delay:.5s}.loaded .d2{transition-delay:.65s}.loaded .d3{transition-delay:.8s}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:min(78vh,720px);min-height:420px}
+#pole{position:absolute;inset:0}
+.badge{position:absolute;right:4%;bottom:10%;padding:18px 22px;border-radius:20px;animation:float 6s ease-in-out infinite}
+.badge b{font-family:'Bodoni Moda';font-size:2.2rem;font-weight:400;display:block;line-height:1}
+.badge span{font-size:.78rem;color:var(--ivory-dim);letter-spacing:.08em}
+.badge .stars{color:var(--brass-hi);letter-spacing:3px;font-size:.8rem}
+.badge2{left:0;right:auto;top:16%;bottom:auto;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.scroll-cue{position:absolute;left:max(6vw,24px);bottom:30px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim);display:flex;gap:12px;align-items:center}
+.scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--brass),transparent);animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--glass-edge);padding:22px 0;overflow:hidden;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee p{font-family:'Bodoni Moda';font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);white-space:nowrap;padding-right:3rem;color:var(--ivory-dim)}
+.marquee p b{font-style:normal;color:var(--brass);font-weight:400;margin:0 1.4rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:clamp(90px,14vw,160px) max(6vw,24px);max-width:1300px;margin:0 auto}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:60px}
+h2{font-family:'Bodoni Moda';font-weight:400;font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1.02;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--brass-hi)}
+.head p{color:var(--ivory-dim);max-width:420px;justify-self:end}
+
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border-radius:24px;padding:34px 28px}
+.stat b{font-family:'Bodoni Moda';font-weight:400;font-size:clamp(2.6rem,4.5vw,3.6rem);display:block;line-height:1;margin-bottom:12px}
+.stat b sup{font-size:.45em;color:var(--brass);vertical-align:.9em;margin-right:2px}
+.stat span{font-size:.85rem;color:var(--ivory-dim);letter-spacing:.04em}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc{border-radius:28px;padding:38px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .8s var(--ease),border-color .6s}
+.svc .no{font-family:'Bodoni Moda';font-style:italic;color:var(--brass);font-size:1rem}
+.svc h3{font-family:'Bodoni Moda';font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);margin:44px 0 10px}
+.svc p{color:var(--ivory-dim);max-width:360px}
+.svc .price{position:absolute;top:34px;right:36px;font-size:.85rem;letter-spacing:.08em;color:var(--brass-hi);border:1px solid rgba(201,164,106,.4);padding:6px 14px;border-radius:999px}
+.svc.lit{border-color:rgba(201,164,106,.45)}
+.note{margin-top:26px;color:var(--ivory-dim);font-size:.9rem}
+
+/* reviews */
+.quotes{position:relative;border-radius:36px;padding:clamp(40px,7vw,90px);text-align:center;min-height:380px}
+.quote{position:absolute;inset:clamp(40px,7vw,90px);display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.quote.on{opacity:1;transform:none}
+.quote q{font-family:'Bodoni Moda';font-size:clamp(1.8rem,4.2vw,3.4rem);line-height:1.15;max-width:900px;quotes:"“" "”"}
+.quote q::before,.quote q::after{color:var(--brass)}
+.quote small{margin-top:26px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--ivory-dim)}
+.dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:28px;height:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--brass-hi);transform-origin:0;animation:fill 5s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.hours{border-radius:28px;padding:40px}
+.hours h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 26px}
+.hours table{width:100%;border-collapse:collapse;margin-bottom:30px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.95rem}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ivory-dim)}
+.hours tr.today td{color:var(--brass-hi)}
+.hours tr.today td:first-child::after{content:"Today";margin-left:10px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(201,164,106,.5);padding:2px 8px;border-radius:99px}
+.map{border-radius:28px;min-height:460px;padding:0}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.85) sepia(.25)}
+
+footer{max-width:1300px;margin:0 auto;padding:50px max(6vw,24px) 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--ivory-dim);font-size:.88rem;border-top:1px solid rgba(255,255,255,.08)}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:45;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brass-hi),var(--brass));box-shadow:0 14px 34px -10px rgba(201,164,106,.7)}
+.fab svg{width:26px;height:26px}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--brass);animation:ring 2.8s var(--ease) infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+
+/* scissors cursor (fine pointers only) */
+#cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;width:34px;height:34px;margin:-6px 0 0 -6px;transition:width .4s var(--ease),height .4s var(--ease)}
+#cur svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#cur.hot{width:46px;height:46px}
+.hair{position:fixed;pointer-events:none;z-index:998;width:1.5px;height:9px;background:var(--brass-hi);border-radius:2px;animation:fall 1s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),64px) rotate(var(--r));opacity:0}}
+@media (hover:hover) and (pointer:fine){*{cursor:none!important}}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding-top:110px;text-align:left}
+  .stage{height:58vh;min-height:360px;order:-1;margin-top:-10px}
+  .badge{transform:scale(.85)}
+  .head,.visit,.services{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .stats{grid-template-columns:1fr 1fr}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .line > span,.fade-up,.reveal{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="glass" aria-label="Main">
+  <a href="#" class="mark">Fades<em>2</em>Reality</a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a href="https://wa.me/447865567805" target="_blank" rel="noopener" class="btn btn-brass">Book on WhatsApp</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="kicker fade-up">Maylord Street · Hereford</span>
+    <h1><span class="line"><span>The art of</span></span><span class="line"><span>a <em>sharp</em></span></span><span class="line"><span>fade.</span></span></h1>
+    <p class="fade-up d1">Precise fades, beard work and classic cuts in the heart of Hereford. Walk in any day of the week and leave looking your best.</p>
+    <div class="cta fade-up d2">
+      <a href="https://wa.me/447865567805" target="_blank" rel="noopener" class="btn btn-brass">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+        Message us</a>
+      <a href="#services" class="btn btn-glass">View services</a>
+    </div>
+  </div>
+  <div class="stage fade-up d3">
+    <div id="pole" aria-hidden="true"></div>
+    <div class="badge glass in"><span class="stars">★★★★★</span><b>4.8</b><span>134 Google reviews</span></div>
+    <div class="badge badge2 glass in"><b>7</b><span>days a week</span></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <p>Skin fades<b>✦</b>Beard sculpting<b>✦</b>Hot towel finish<b>✦</b>Head shaves<b>✦</b>Kids cuts<b>✦</b>Walk-ins welcome<b>✦</b></p>
+  <p>Skin fades<b>✦</b>Beard sculpting<b>✦</b>Hot towel finish<b>✦</b>Head shaves<b>✦</b>Kids cuts<b>✦</b>Walk-ins welcome<b>✦</b></p>
+</div></div>
+
+<section id="about">
+  <div class="head">
+    <h2 class="reveal">Quietly <em>excellent</em>,<br>every single chair.</h2>
+    <p class="reveal">Locals keep coming back for years. Our barbers listen, take their time where it matters, and get you out the door looking sharp.</p>
+  </div>
+  <div class="stats">
+    <div class="stat glass reveal"><b data-count="4.8">4.8</b><span>Google rating</span></div>
+    <div class="stat glass reveal"><b data-count="134">134</b><span>Google reviews</span></div>
+    <div class="stat glass reveal"><b>7</b><span>Days open</span></div>
+    <div class="stat glass reveal"><b><sup>£</sup>13</b><span>Haircuts from</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="head">
+    <h2 class="reveal">The <em>menu</em></h2>
+    <p class="reveal">Four things, done properly. Walk in, or message ahead on WhatsApp to check the wait.</p>
+  </div>
+  <div class="services">
+    <article class="svc glass reveal"><span class="no">i.</span><span class="price">from £13</span><div><h3>Haircuts &amp; Fades</h3><p>Skin fades, tapers and timeless cuts, tailored to your face and the way you wear it.</p></div></article>
+    <article class="svc glass reveal"><span class="no">ii.</span><span class="price">Ask</span><div><h3>Beard Sculpting</h3><p>Sharp line-ups and careful shaping that rescues even a home-trimmed beard.</p></div></article>
+    <article class="svc glass reveal"><span class="no">iii.</span><span class="price">Ask</span><div><h3>Head Shaves</h3><p>A smooth, clean finish, on its own or paired with beard work.</p></div></article>
+    <article class="svc glass reveal"><span class="no">iv.</span><span class="price">Ask</span><div><h3>Kids &amp; Colour</h3><p>Patient with little ones, with playful colours and designs they'll love.</p></div></article>
+  </div>
+  <p class="note">Full price list coming soon. Message us for any price.</p>
+</section>
+
+<section id="reviews">
+  <div class="quotes glass reveal" aria-live="polite">
+    <div class="quote on"><q>Best haircut at the best value.</q><small>Google review · ★★★★★</small></div>
+    <div class="quote"><q>Walked in, top tier haircut, walked out 15 minutes later.</q><small>Google review · ★★★★★</small></div>
+    <div class="quote"><q>Always leave with a great cut!</q><small>Google review · ★★★★★</small></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="hours glass reveal">
+    <span class="kicker">Visit</span>
+    <h2>11 Maylord Street,<br><em>Hereford</em></h2>
+    <table id="hours">
+      <tr><td>Monday</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Tuesday</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Wednesday</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Thursday</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Friday</td><td>8:30 – 18:00</td></tr>
+      <tr><td>Saturday</td><td>8:30 – 18:00</td></tr>
+      <tr><td>Sunday</td><td>10:00 – 17:00</td></tr>
+    </table>
+    <div class="cta">
+      <a class="btn btn-brass" target="_blank" rel="noopener" href="https://wa.me/447865567805">WhatsApp</a>
+      <a class="btn btn-glass" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Fades2Reality+11+Maylord+St+Hereford+HR1+2DS">Directions</a>
+    </div>
+  </div>
+  <div class="map glass reveal"><iframe loading="lazy" title="Map to Fades2Reality" src="https://maps.google.com/maps?q=Fades2Reality%2C%2011%20Maylord%20St%2C%20Hereford%20HR1%202DS&z=16&output=embed"></iframe></div>
+</section>
+
+<footer>
+  <span class="mark">Fades<em>2</em>Reality</span>
+  <span>11 Maylord St, Hereford HR1 2DS · +44 7865 567805</span>
+  <span>© 2026 Fades2Reality</span>
+</footer>
+
+<a class="fab" href="https://wa.me/447865567805" target="_blank" rel="noopener" aria-label="Message Fades2Reality on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#1b1408"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 34 34">
+  <defs><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a1"/><stop offset="1" stop-color="#a9824a"/></linearGradient></defs>
+  <g id="b1"><path d="M17 17 L32 3" stroke="#f3efe8" stroke-width="2.6" stroke-linecap="round"/><path d="M17 17 L12.5 21.5" stroke="url(#br)" stroke-width="2.6"/><circle cx="9" cy="25" r="5" fill="none" stroke="url(#br)" stroke-width="2.4"/></g>
+  <g id="b2"><path d="M17 17 L3 5" stroke="#f3efe8" stroke-width="2.6" stroke-linecap="round"/><path d="M17 17 L21.5 21.5" stroke="url(#br)" stroke-width="2.6"/><circle cx="25" cy="25" r="5" fill="none" stroke="url(#br)" stroke-width="2.4"/></g>
+  <circle cx="17" cy="17" r="1.8" fill="#ecd3a1"/>
+</svg></div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+
+// scroll progress hairline
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+
+// reveals + glass sheen + count-up
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.09+'s';io.observe(el)});
+function countUp(el){if(reduce)return;const t=+el.dataset.count,dec=t%1?1:0;let s=null;
+  const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1600,1);el.textContent=(t*(1-Math.pow(1-p,4))).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+// service cards light up as they pass the centre of the screen (works on touch)
+const svcs=[...document.querySelectorAll('.svc')];
+addEventListener('scroll',()=>svcs.forEach(c=>{const r=c.getBoundingClientRect(),m=r.top+r.height/2;c.classList.toggle('lit',m>innerHeight*.25&&m<innerHeight*.75)}),{passive:true});
+
+// rotating reviews
+const qs=[...document.querySelectorAll('.quote')],ds=[...document.querySelectorAll('.dots i')];let qi=0;
+setInterval(()=>{qs[qi].classList.remove('on');ds[qi].classList.remove('on');qi=(qi+1)%qs.length;qs[qi].classList.add('on');
+  void ds[qi].offsetWidth;ds[qi].classList.add('on')},5000);
+
+// today's hours
+document.querySelectorAll('#hours tr')[(new Date().getDay()+6)%7].classList.add('today');
+
+// scissors cursor: soft follow, idle breathing, snip + falling hairs on click
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const c=document.getElementById('cur'),b1=document.getElementById('b1'),b2=document.getElementById('b2');
+  let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,t=0,snip=0;
+  for(const b of [b1,b2])b.style.transformOrigin='17px 17px';
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const el=document.elementFromPoint(x,y);c.classList.toggle('hot',!!(el&&el.closest('a,button,.svc,.stat')))});
+  addEventListener('mousedown',()=>{snip=1;for(let i=0;i<6;i++){const h=document.createElement('div');h.className='hair';h.style.left=x+'px';h.style.top=y+'px';
+    h.style.setProperty('--dx',(Math.random()*44-22)+'px');h.style.setProperty('--r',(Math.random()*360)+'deg');document.body.appendChild(h);setTimeout(()=>h.remove(),1000)}});
+  addEventListener('mouseup',()=>snip=0);
+  (function loop(){cx+=(x-cx)*.28;cy+=(y-cy)*.28;t+=.045;
+    const open=snip?-4:8+Math.sin(t)*5;
+    b1.style.transform=`rotate(${-open}deg)`;b2.style.transform=`rotate(${open}deg)`;
+    c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const box=document.getElementById('pole');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,box.clientWidth/box.clientHeight,.1,100);
+cam.position.set(0,.3,12);cam.lookAt(0,0,0);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio*1.5,3));r.setSize(box.clientWidth,box.clientHeight);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
+box.appendChild(r.domElement);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xfff2dc,2.2);key.position.set(4,6,6);scene.add(key);
+const wine=new THREE.PointLight(0x9b2433,30,16);wine.position.set(-3.5,1.5,3);scene.add(wine);
+const navy=new THREE.PointLight(0x3456a0,30,16);navy.position.set(3.5,-2,3);scene.add(navy);
+
+const pole=new THREE.Group();scene.add(pole);
+
+// refined stripe texture: wine / ivory / navy with thin brass pinstripes
+const cv=document.createElement('canvas');cv.width=cv.height=2048;const g=cv.getContext('2d');
+g.fillStyle='#efe7d8';g.fillRect(0,0,2048,2048);
+const cols=['#7d1f2b','#efe7d8','#1d2f55','#efe7d8'],w=256;
+for(let i=-8;i<16;i++){const x=i*w;g.fillStyle=cols[((i%4)+4)%4];g.beginPath();g.moveTo(x,0);g.lineTo(x+w,0);g.lineTo(x+w-2048,2048);g.lineTo(x-2048,2048);g.fill();
+  g.strokeStyle='#c9a46a';g.lineWidth=6;g.beginPath();g.moveTo(x,0);g.lineTo(x-2048,2048);g.stroke()}
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1,2);
+tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=r.capabilities.getMaxAnisotropy();
+pole.add(new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,4.2,128,1,true),new THREE.MeshPhysicalMaterial({map:tex,roughness:.35,clearcoat:.4})));
+
+// glass tube
+pole.add(new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,4.3,128,1,true),
+  new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:.3,roughness:.03,ior:1.5,transparent:true,opacity:.3,clearcoat:1,side:THREE.DoubleSide})));
+
+// brushed brass caps
+const brass=new THREE.MeshPhysicalMaterial({color:0xc9a46a,metalness:1,roughness:.22,clearcoat:.5,clearcoatRoughness:.2});
+const cap=top=>{const p=[[0,0],[.98,0],[1.03,.07],[1.03,.26],[.92,.36],[.95,.44],[.74,.56]];
+  (top?[[.56,.78],[.5,.94],[.64,1.14],[.56,1.36],[.3,1.5],[0,1.53]]:[[.52,.68],[0,.7]]).forEach(q=>p.push(q));
+  return new THREE.Mesh(new THREE.LatheGeometry(p.map(([a,b])=>new THREE.Vector2(a,b)),128),brass)};
+const tc=cap(true);tc.position.y=2.15;pole.add(tc);
+const bc=cap(false);bc.rotation.x=Math.PI;bc.position.y=-2.15;pole.add(bc);
+const arm=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.5,32),brass);arm.rotation.z=Math.PI/2;arm.position.set(-1.25,0,-.2);pole.add(arm);
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.08,48),brass);plate.rotation.z=Math.PI/2;plate.position.set(-2,0,-.2);pole.add(plate);
+
+// floating brass dust
+const N=140,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),sp=[];
+for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*7;pp[i*3+1]=(Math.random()-.5)*7;pp[i*3+2]=(Math.random()-.5)*4-1;sp.push(.1+Math.random()*.3)}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dot=document.createElement('canvas');dot.width=dot.height=64;const dg=dot.getContext('2d');
+const rg=dg.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(236,211,161,1)');rg.addColorStop(1,'rgba(236,211,161,0)');dg.fillStyle=rg;dg.fillRect(0,0,64,64);
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.09,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(dust);
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clock=new THREE.Clock();let sy=0;
+(function loop(){
+  const t=reduce?0:clock.getElapsedTime();sy+=(Math.min(scrollY/innerHeight,1.4)-sy)*.08;
+  tex.offset.y=-t*.18-sy*1.4;
+  pole.rotation.z=-.14+Math.sin(t*.5)*.03+sy*.25;
+  pole.rotation.y=.45+Math.sin(t*.35)*.3+sy*1.1;
+  pole.position.y=Math.sin(t*.9)*.1-sy*.7;
+  const a=pg.attributes.position.array;
+  for(let i=0;i<N;i++){a[i*3+1]+=sp[i]*.004;if(a[i*3+1]>3.5)a[i*3+1]=-3.5}
+  pg.attributes.position.needsUpdate=true;dust.rotation.y=t*.03;
+  r.render(scene,cam);requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();r.setSize(box.clientWidth,box.clientHeight)});
+</script>
+</body>
+</html>
