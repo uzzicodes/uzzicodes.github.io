@@ -73,15 +73,20 @@ h1 .squig path{stroke:var(--rust);stroke-width:5;fill:none;stroke-linecap:round;
 .loaded .d1{transition-delay:.45s}.loaded .d2{transition-delay:.6s}.loaded .d3{transition-delay:.75s}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .stage{position:relative;height:min(76vh,700px);min-height:420px}
-#pan{position:absolute;inset:0}
+#pan{position:absolute;inset:-14% -18%;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.stage::before{content:"";position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,174,70,.28),rgba(208,96,47,.12) 45%,transparent 70%);filter:blur(10px);animation:breathe 7s ease-in-out infinite}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(246,236,221,.14);animation:spin 60s linear infinite}
+@keyframes breathe{50%{opacity:.7;transform:translate(-50%,-50%) scale(1.06)}}
 .chip{position:absolute;padding:14px 18px;border-radius:18px;animation:float 6s ease-in-out infinite}
 .chip b{font-family:'Young Serif';font-weight:400;font-size:1.9rem;display:block;line-height:1}
 .chip span{font-size:.76rem;color:var(--cream-dim)}
 .chip .st{color:var(--mustard);letter-spacing:3px;font-size:.75rem}
-.c1{right:2%;bottom:10%}.c2{left:0;top:14%;animation-delay:-3s;transform:rotate(-4deg)}
+.chip{z-index:2;display:flex;gap:12px;align-items:center}.chip .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--mustard),var(--rust));color:#2a1208;font-size:1.1rem;flex:none}
+.c1{right:0;bottom:8%}.c2{left:-2%;top:18%;animation-delay:-3s}
 @keyframes float{50%{translate:0 -10px}}
-.stamp{position:absolute;right:6%;top:8%;width:110px;height:110px;animation:spin 18s linear infinite}
-.stamp text{font-family:'Outfit';font-weight:600;font-size:11.5px;letter-spacing:3.4px;fill:var(--cream)}
+.stamp{position:absolute;right:4%;top:6%;width:116px;height:116px;z-index:2;animation:spin 18s linear infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.stamp text{font-family:'Outfit';font-weight:600;font-size:11px;letter-spacing:2px;fill:var(--cream)}
+.stamp circle{fill:rgba(208,96,47,.9)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .marquee{border-block:1px solid var(--edge);padding:18px 0;overflow:hidden;background:var(--rust);transform:rotate(-1.2deg);margin:0 -2vw}
@@ -165,8 +170,8 @@ footer{max-width:1300px;margin:0 auto;padding:44px max(6vw,22px) 60px;display:fl
   .hero{grid-template-columns:1fr;padding:92px 22px 40px;min-height:auto;gap:0}
   .stage{order:-1;height:46svh;min-height:310px;margin:0 -22px}
   .chip{padding:10px 14px;border-radius:14px}.chip b{font-size:1.45rem}
-  .c1{right:14px;bottom:4%}.c2{left:14px;top:10%}
-  .stamp{width:84px;height:84px;right:16px;top:6%}
+  .c1{right:14px;bottom:2%}.c2{left:14px;top:8%}.chip .ic{width:30px;height:30px;border-radius:10px;font-size:.9rem}
+  .stamp{width:84px;height:84px;right:16px;top:4%}
   h1{font-size:clamp(2.7rem,12.6vw,4.2rem);margin:16px 0 18px}
   .lede{font-size:1rem;margin-bottom:24px}
   .cta .btn{flex:1 1 auto}
@@ -219,9 +224,9 @@ footer{max-width:1300px;margin:0 auto;padding:44px max(6vw,22px) 60px;display:fl
   </div>
   <div class="stage fu d3">
     <div id="pan" aria-hidden="true"></div>
-    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">LOCALLY SOURCED · COOKED FRESH · </textPath></text></svg>
-    <div class="chip c1 glass in"><span class="st">★★★★★</span><b>4.9</b><span>86 Google reviews</span></div>
-    <div class="chip c2 glass in"><b>5<small style="font-size:.5em">/5</small></b><span>food hygiene rating</span></div>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30"/><text x="60" y="68" text-anchor="middle" style="font-family:Young Serif;font-size:22px;letter-spacing:0;fill:#2a1208">R</text><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacingAndGlyphs">LOCALLY SOURCED ✺ COOKED FRESH ✺ </textPath></text></svg>
+    <div class="chip c1 glass in"><span class="ic">★</span><div><b>4.9</b><span>86 Google reviews</span></div></div>
+    <div class="chip c2 glass in"><span class="ic">✓</span><div><b>5<small style="font-size:.5em">/5</small></b><span>Food hygiene</span></div></div>
   </div>
 </header>
 
@@ -356,7 +361,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const box=document.getElementById('pan'),mobile=innerWidth<900;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(32,box.clientWidth/box.clientHeight,.1,100);
-cam.position.set(0,5.2,8.6);cam.lookAt(0,.2,0);
+cam.position.set(0,5.6,10.2);cam.lookAt(0,.3,0);
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
 r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
@@ -407,7 +412,7 @@ const herb=new THREE.MeshStandardMaterial({color:0x4f7a2e,roughness:.7});
 for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.06,.015,.04),herb);const a=Math.random()*6.28,rr=Math.random()*1.35;
   m.position.set(Math.cos(a)*rr,.42+Math.random()*.03,Math.sin(a)*rr);m.rotation.y=Math.random()*3;pan.add(m)}
 // shadow catcher
-const sh=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.25}));sh.rotation.x=-Math.PI/2;sh.position.y=-.01;sh.receiveShadow=true;scene.add(sh);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.18}));sh.rotation.x=-Math.PI/2;sh.position.y=-.01;sh.receiveShadow=true;scene.add(sh);
 
 // steam
 const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d');
@@ -415,7 +420,7 @@ const rg=sg.createRadialGradient(128,128,0,128,128,128);rg.addColorStop(0,'rgba(
 const st=new THREE.CanvasTexture(sc),puffs=[];
 for(let i=0;i<(mobile?14:22);i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthWrite:false,opacity:0}));s.userData={t:i/22,x:(Math.random()-.5)*2,z:(Math.random()-.5)*1.6};scene.add(s);puffs.push(s)}
 
-pan.scale.setScalar(mobile?.92:1);
+pan.scale.setScalar(mobile?.9:.86);pan.position.x=-.25;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clock=new THREE.Clock();let sy=0;
 (function loop(){
@@ -423,11 +428,11 @@ const clock=new THREE.Clock();let sy=0;
   pan.rotation.y=-.6+t*.18+sy*1.4;
   pan.rotation.x=Math.sin(t*.6)*.05+sy*.35;
   pan.rotation.z=Math.sin(t*.5)*.04;
-  pan.position.y=Math.sin(t*1.0)*.08-sy*.8;
+  pan.position.y=Math.sin(t*1.0)*.08-sy*.8;pan.position.x=-.25;
   // little "sizzle" jiggle on the egg
   white.position.y=.44+Math.max(0,Math.sin(t*9))*.004;yolk.scale.y=.62+Math.sin(t*3)*.015;
   puffs.forEach((p,i)=>{p.userData.t=(p.userData.t+.0035)%1;const k=p.userData.t;
-    p.position.set(p.userData.x+Math.sin(k*4+i)*.3,pan.position.y+.6+k*3.2,p.userData.z);p.scale.setScalar(.5+k*1.8);p.material.opacity=Math.sin(k*Math.PI)*.22});
+    p.position.set(p.userData.x*.7+Math.sin(k*4+i)*.25,pan.position.y+.6+k*2.4,p.userData.z*.7);p.scale.setScalar(.4+k*1.3);p.material.opacity=Math.sin(k*Math.PI)*.13});
   r.render(scene,cam);requestAnimationFrame(loop)})();
 addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();r.setSize(box.clientWidth,box.clientHeight)});
 </script>
