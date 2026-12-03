@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Rogues Coffee House &amp; Kitchen · Lincoln</title>
+<meta name="description" content="The Rogues Coffee House & Kitchen, 3 Upper Long Leys Road, Lincoln. Independent cafe, fresh locally sourced brunch, rostis and great coffee.">
+<meta name="theme-color" content="#1c120d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c120d;--bg2:#26180f;--cream:#f6ecdd;--cream-dim:rgba(246,236,221,.66);
+  --rust:#d0602f;--mustard:#e8ae46;--sage:#8fa37a;
+  --edge:rgba(246,236,221,.14);--ease:cubic-bezier(.16,1,.3,1);--safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--mustard);outline-offset:4px;border-radius:6px}
+.serif{font-family:'Young Serif',Georgia,serif}
+
+.glow{position:fixed;inset:-15vmax;z-index:-2;filter:blur(90px);opacity:.55;pointer-events:none}
+.glow i{position:absolute;border-radius:50%}
+.glow i:nth-child(1){width:55vmax;height:55vmax;left:-10%;top:-5%;background:radial-gradient(circle,rgba(208,96,47,.7),transparent 65%);animation:g1 28s var(--ease) infinite alternate}
+.glow i:nth-child(2){width:45vmax;height:45vmax;right:-8%;top:30%;background:radial-gradient(circle,rgba(232,174,70,.45),transparent 65%);animation:g2 24s var(--ease) infinite alternate}
+.glow i:nth-child(3){width:40vmax;height:40vmax;left:30%;bottom:-10%;background:radial-gradient(circle,rgba(143,163,122,.35),transparent 65%);animation:g1 32s var(--ease) infinite alternate-reverse}
+@keyframes g1{to{transform:translate(12vmax,10vmax) scale(1.1)}}
+@keyframes g2{to{transform:translate(-12vmax,8vmax) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.085),rgba(255,255,255,.02));border:1px solid var(--edge);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -30px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.glass.in::before{animation:sheen 1.6s .25s var(--ease) forwards}
+@keyframes sheen{to{transform:translateX(120%)}}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0;background:linear-gradient(90deg,var(--rust),var(--mustard),var(--sage));z-index:60}
+
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 22px;border-radius:999px}
+.mark{font-family:'Young Serif';font-size:1.25rem;line-height:1}
+.mark em{font-style:normal;color:var(--mustard)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:var(--cream-dim)}
+nav ul a:hover{color:var(--cream)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.93rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-hot{background:linear-gradient(135deg,var(--mustard),var(--rust));color:#2a1208;box-shadow:0 10px 30px -12px rgba(208,96,47,.75)}
+.btn-hot:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 16px 40px -12px rgba(208,96,47,.95)}
+.btn-glass{border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.btn-glass:hover{background:rgba(255,255,255,.1)}
+
+.hero{min-height:100svh;max-width:1300px;margin:0 auto;padding:130px max(6vw,22px) 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;font-size:.82rem;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(143,163,122,.6);animation:pulse 1.8s infinite}
+.status.closed i{background:var(--rust);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(143,163,122,0)}}
+h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(3rem,7.6vw,6.8rem);line-height:1;letter-spacing:-.02em;margin:24px 0 24px}
+h1 .hl{color:var(--mustard);display:inline-block}
+h1 .squig{position:relative;white-space:nowrap}
+h1 .squig svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+h1 .squig path{stroke:var(--rust);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s 1s var(--ease)}
+.loaded h1 .squig path{stroke-dashoffset:0}
+.line{display:block;overflow:hidden;padding-bottom:.1em}
+.line>span{display:inline-block;transform:translateY(110%) rotate(3deg);transition:transform 1.3s var(--ease)}
+.loaded .line>span{transform:none}
+.loaded .line:nth-child(2)>span{transition-delay:.12s}
+.loaded .line:nth-child(3)>span{transition-delay:.24s}
+.lede{max-width:460px;color:var(--cream-dim);font-size:1.08rem;margin-bottom:32px}
+.fu{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.loaded .fu{opacity:1;transform:none}
+.loaded .d1{transition-delay:.45s}.loaded .d2{transition-delay:.6s}.loaded .d3{transition-delay:.75s}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:min(76vh,700px);min-height:420px}
+#pan{position:absolute;inset:0}
+.chip{position:absolute;padding:14px 18px;border-radius:18px;animation:float 6s ease-in-out infinite}
+.chip b{font-family:'Young Serif';font-weight:400;font-size:1.9rem;display:block;line-height:1}
+.chip span{font-size:.76rem;color:var(--cream-dim)}
+.chip .st{color:var(--mustard);letter-spacing:3px;font-size:.75rem}
+.c1{right:2%;bottom:10%}.c2{left:0;top:14%;animation-delay:-3s;transform:rotate(-4deg)}
+@keyframes float{50%{translate:0 -10px}}
+.stamp{position:absolute;right:6%;top:8%;width:110px;height:110px;animation:spin 18s linear infinite}
+.stamp text{font-family:'Outfit';font-weight:600;font-size:11.5px;letter-spacing:3.4px;fill:var(--cream)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.marquee{border-block:1px solid var(--edge);padding:18px 0;overflow:hidden;background:var(--rust);transform:rotate(-1.2deg);margin:0 -2vw}
+.marquee div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marquee p{font-family:'Young Serif';font-size:clamp(1.3rem,2.8vw,2rem);white-space:nowrap;padding-right:2.5rem;color:#2a1208}
+.marquee p b{margin:0 1.2rem;font-weight:400;color:var(--cream)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{max-width:1300px;margin:0 auto;padding:clamp(80px,13vw,150px) max(6vw,22px)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-bottom:52px}
+h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(2.3rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.015em}
+h2 em{font-style:normal;color:var(--mustard)}
+.head p{color:var(--cream-dim);max-width:420px;justify-self:end}
+.kicker{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mustard)}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border-radius:22px;padding:28px 24px}
+.stat b{font-family:'Young Serif';font-weight:400;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;display:block;margin-bottom:10px}
+.stat b small{font-size:.45em;color:var(--mustard)}
+.stat span{font-size:.86rem;color:var(--cream-dim)}
+
+.menu{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:minmax(220px,auto);gap:16px}
+.dish{border-radius:26px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .6s,transform .8s var(--ease)}
+.dish.big{grid-row:span 2;background:linear-gradient(160deg,rgba(208,96,47,.32),rgba(255,255,255,.02))}
+.dish .tag{position:absolute;top:24px;left:30px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--edge);color:var(--mustard)}
+.dish .em{position:absolute;top:18px;right:22px;font-size:2.2rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));transition:transform 1s var(--ease)}
+.dish.big .em{font-size:4.6rem;top:30px;right:30px}
+.dish h3{font-family:'Young Serif';font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin-bottom:8px}
+.dish.big h3{font-size:clamp(2.2rem,4vw,3.2rem)}
+.dish p{color:var(--cream-dim)}
+.dish.lit{border-color:rgba(232,174,70,.55);transform:translateY(-4px)}
+.dish.lit .em{transform:rotate(-12deg) scale(1.08)}
+.note{margin-top:22px;color:var(--cream-dim);font-size:.9rem}
+
+.quotes{border-radius:34px;padding:clamp(36px,7vw,90px);min-height:360px;text-align:center}
+.quote{position:absolute;inset:clamp(36px,7vw,90px) clamp(24px,7vw,90px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.quote.on{opacity:1;transform:none}
+.quote q{font-family:'Young Serif';font-size:clamp(1.8rem,4.2vw,3.4rem);line-height:1.15;max-width:880px}
+.quote q::before,.quote q::after{color:var(--rust)}
+.quote small{margin-top:22px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--mustard);transform-origin:0;animation:fill 5s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}}
+
+.visit{display:grid;grid-template-columns:.95fr 1.05fr;gap:16px}
+.hours{border-radius:26px;padding:38px}
+.hours h2{font-size:clamp(2rem,3.8vw,3rem);margin:14px 0 22px}
+.hours table{width:100%;border-collapse:collapse;margin-bottom:26px}
+.hours td{padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:.96rem}
+.hours td:last-child{text-align:right;color:var(--cream-dim);font-variant-numeric:tabular-nums}
+.hours tr.off td:last-child{color:rgba(246,236,221,.35)}
+.hours tr.today td{color:var(--mustard)}
+.hours tr.today td:first-child::after{content:"Today";margin-left:10px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(232,174,70,.55);padding:2px 8px;border-radius:99px}
+.hyg{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding:14px 16px;border-radius:16px;background:rgba(143,163,122,.12);border:1px solid rgba(143,163,122,.35)}
+.hyg b{font-family:'Young Serif';font-size:2rem;color:var(--sage);line-height:1}
+.hyg span{font-size:.86rem;color:var(--cream-dim)}
+.map{border-radius:26px;min-height:460px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) contrast(.85) sepia(.55) hue-rotate(-10deg)}
+
+footer{max-width:1300px;margin:0 auto;padding:44px max(6vw,22px) 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--cream-dim);font-size:.88rem;border-top:1px solid rgba(255,255,255,.08)}
+.bar{display:none}
+
+/* fork cursor (fine pointers) */
+#cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;width:34px;height:34px;margin:-3px 0 0 -3px}
+#cur svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));transition:transform .3s var(--ease)}
+#cur.hot svg{transform:scale(1.25) rotate(-10deg)}
+#cur.poke svg{transform:translate(-4px,-4px) scale(.9)}
+.crumb{position:fixed;pointer-events:none;z-index:998;width:5px;height:4px;border-radius:2px;background:var(--mustard);animation:cr .8s ease-in forwards}
+@keyframes cr{to{transform:translate(var(--dx),50px) rotate(var(--r));opacity:0}}
+@media (hover:hover) and (pointer:fine){*{cursor:none!important}}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+
+@media (max-width:900px){
+  nav{top:10px;padding:8px 8px 8px 18px}
+  nav ul{display:none}
+  .mark{font-size:1.05rem}
+  nav .btn{min-height:42px;padding:0 16px;font-size:.84rem}
+  .hero{grid-template-columns:1fr;padding:92px 22px 40px;min-height:auto;gap:0}
+  .stage{order:-1;height:46svh;min-height:310px;margin:0 -22px}
+  .chip{padding:10px 14px;border-radius:14px}.chip b{font-size:1.45rem}
+  .c1{right:14px;bottom:4%}.c2{left:14px;top:10%}
+  .stamp{width:84px;height:84px;right:16px;top:6%}
+  h1{font-size:clamp(2.7rem,12.6vw,4.2rem);margin:16px 0 18px}
+  .lede{font-size:1rem;margin-bottom:24px}
+  .cta .btn{flex:1 1 auto}
+  .head,.visit{grid-template-columns:1fr}
+  .head{gap:14px;margin-bottom:32px}.head p{justify-self:start}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:20px 18px;border-radius:18px}
+  .menu{grid-template-columns:1fr;grid-auto-rows:auto}
+  .dish{min-height:190px;padding:26px 22px}.dish.big{grid-row:auto;min-height:260px}
+  .dish .tag{left:22px}
+  .quotes{min-height:320px}
+  .hours{padding:28px 22px}
+  .map{min-height:320px}
+  footer{padding-bottom:calc(110px + var(--safe-b));flex-direction:column}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));z-index:55;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .8s var(--ease)}
+  .bar.show{transform:none}
+  .bar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:16px;font-size:.74rem;font-weight:600}
+  .bar a svg{width:20px;height:20px}
+  .bar a.main{background:linear-gradient(135deg,var(--mustard),var(--rust));color:#2a1208}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .line>span,.fu,.reveal{transform:none!important;opacity:1!important}
+  h1 .squig path{stroke-dashoffset:0}.bar{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="glass" aria-label="Main">
+  <a href="#" class="mark">The <em>Rogues</em></a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Hours</a></li></ul>
+  <a href="https://wa.me/447518929026" target="_blank" rel="noopener" class="btn btn-hot">WhatsApp us</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="status fu" id="status"><i></i><span>Checking today's hours…</span></span>
+    <h1><span class="line"><span>Proper food.</span></span><span class="line"><span>Proper <span class="hl">coffee.</span></span></span><span class="line"><span class="squig">Slightly rogue.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M2 12 Q 40 2 75 12 T 150 12 T 225 12 T 298 10"/></svg></span></span></h1>
+    <p class="lede fu d1">A quirky little coffee house and kitchen on Upper Long Leys Road. Locally sourced, cooked fresh, and well worth the extra few minutes' walk.</p>
+    <div class="cta fu d2">
+      <a href="#menu" class="btn btn-hot">See what's cooking</a>
+      <a href="https://wa.me/447518929026" target="_blank" rel="noopener" class="btn btn-glass"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Ask us anything</a>
+    </div>
+  </div>
+  <div class="stage fu d3">
+    <div id="pan" aria-hidden="true"></div>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">LOCALLY SOURCED · COOKED FRESH · </textPath></text></svg>
+    <div class="chip c1 glass in"><span class="st">★★★★★</span><b>4.9</b><span>86 Google reviews</span></div>
+    <div class="chip c2 glass in"><b>5<small style="font-size:.5em">/5</small></b><span>food hygiene rating</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <p>Rogues Rosti<b>✺</b>Parma Ham Hash<b>✺</b>Full breakfasts<b>✺</b>Great coffee<b>✺</b>Locally sourced<b>✺</b></p>
+  <p>Rogues Rosti<b>✺</b>Parma Ham Hash<b>✺</b>Full breakfasts<b>✺</b>Great coffee<b>✺</b>Locally sourced<b>✺</b></p>
+</div></div>
+
+<section id="about">
+  <div class="head">
+    <h2 class="reveal">Lincoln's favourite <em>hidden gem</em>.</h2>
+    <p class="reveal">Tucked away off the beaten path, The Rogues keeps it simple: quality local ingredients, everything made fresh, and a welcome that keeps people coming back.</p>
+  </div>
+  <div class="stats">
+    <div class="stat glass reveal"><b data-count="4.9">4.9</b><span>Google rating</span></div>
+    <div class="stat glass reveal"><b data-count="86">86</b><span>Google reviews</span></div>
+    <div class="stat glass reveal"><b>5<small>/5</small></b><span>Food hygiene</span></div>
+    <div class="stat glass reveal"><b>100<small>%</small></b><span>Made fresh</span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="head">
+    <h2 class="reveal">What's <em>on the pan</em></h2>
+    <p class="reveal">A taste of the favourites. Ask us on WhatsApp for today's full menu and specials.</p>
+  </div>
+  <div class="menu">
+    <article class="dish big glass reveal"><span class="tag">House favourite</span><span class="em">🥔</span><h3>The Rogues Rosti</h3><p>Crispy, golden topped rostis that regulars order again and again.</p></article>
+    <article class="dish glass reveal"><span class="tag">Brunch</span><span class="em">🍳</span><h3>Full Breakfast</h3><p>Quality bacon, proper sausages, cooked to perfection.</p></article>
+    <article class="dish glass reveal"><span class="tag">Hearty</span><span class="em">🥓</span><h3>Parma Ham Hash</h3><p>A fun, filling plate that keeps you going till dinner.</p></article>
+    <article class="dish glass reveal"><span class="tag">All day</span><span class="em">☕</span><h3>Coffee &amp; Bakes</h3><p>Good coffee and sweet treats for a slower moment.</p></article>
+    <article class="dish glass reveal"><span class="tag">Little ones</span><span class="em">🥪</span><h3>Sandwiches</h3><p>Simple, fresh and just as good, for kids and grown-ups.</p></article>
+  </div>
+  <p class="note">Full menu coming soon.</p>
+</section>
+
+<section id="reviews">
+  <div class="quotes glass reveal" aria-live="polite">
+    <div class="quote on"><q>Lovely hidden gem with quirky atmosphere and amazing food.</q><small>Google review · ★★★★★</small></div>
+    <div class="quote"><q>Super cute venue with lush food!</q><small>Google review · ★★★★★</small></div>
+    <div class="quote"><q>Food was delicious and great value.</q><small>Google review · ★★★★★</small></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="hours glass reveal">
+    <span class="kicker">Find us</span>
+    <h2>3 Upper Long Leys Road, <em>Lincoln</em></h2>
+    <div class="hyg"><b>5</b><span>Food hygiene rating: the highest possible score, "Very good".</span></div>
+    <table id="hours">
+      <tr><td>Monday</td><td>9:00 – 14:00</td></tr>
+      <tr><td>Tuesday</td><td>9:00 – 14:00</td></tr>
+      <tr class="off"><td>Wednesday</td><td>Closed</td></tr>
+      <tr class="off"><td>Thursday</td><td>Closed</td></tr>
+      <tr><td>Friday</td><td>9:00 – 14:00</td></tr>
+      <tr><td>Saturday</td><td>9:30 – 14:00</td></tr>
+      <tr><td>Sunday</td><td>12:30 – 15:00</td></tr>
+    </table>
+    <div class="cta">
+      <a class="btn btn-hot" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=The+Rogues+Coffee+House+3+Upper+Long+Leys+Rd+Lincoln+LN1+3LE">Get directions</a>
+      <a class="btn btn-glass" href="tel:+447518929026">Call us</a>
+    </div>
+  </div>
+  <div class="map glass reveal"><iframe loading="lazy" title="Map to The Rogues Coffee House" src="https://maps.google.com/maps?q=The%20Rogues%20Coffee%20House%2C%203%20Upper%20Long%20Leys%20Rd%2C%20Lincoln%20LN1%203LE&z=16&output=embed"></iframe></div>
+</section>
+
+<footer>
+  <span class="mark">The <em>Rogues</em> Coffee House &amp; Kitchen</span>
+  <span>3 Upper Long Leys Rd, Lincoln LN1 3LE · +44 7518 929026</span>
+  <span>© 2026 The Rogues</span>
+</footer>
+
+<div class="bar glass" id="bar">
+  <a href="tel:+447518929026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+  <a class="main" href="https://wa.me/447518929026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=The+Rogues+Coffee+House+3+Upper+Long+Leys+Rd+Lincoln+LN1+3LE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+</div>
+
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 34 34">
+  <defs><linearGradient id="fk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset="1" stop-color="#a7a29a"/></linearGradient></defs>
+  <path d="M3 2v7a3 3 0 0 0 3 3 M6 2v8 M9 2v7a3 3 0 0 1-3 3" stroke="url(#fk)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M6 12 L24 30" stroke="url(#fk)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M16 22 L24 30" stroke="#d0602f" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+const pbar=document.getElementById('progress'),mbar=document.getElementById('bar');
+addEventListener('scroll',()=>{pbar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;mbar.classList.toggle('show',scrollY>innerHeight*.35)},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+function countUp(el){if(reduce)return;const t=+el.dataset.count,dec=t%1?1:0;let s=null;
+  const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1500,1);el.textContent=(t*(1-Math.pow(1-p,4))).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const dishes=[...document.querySelectorAll('.dish')];
+addEventListener('scroll',()=>dishes.forEach(c=>{const r=c.getBoundingClientRect(),m=r.top+r.height/2;c.classList.toggle('lit',m>innerHeight*.28&&m<innerHeight*.72)}),{passive:true});
+const qs=[...document.querySelectorAll('.quote')],ds=[...document.querySelectorAll('.dots i')];let qi=0;
+setInterval(()=>{qs[qi].classList.remove('on');ds[qi].classList.remove('on');qi=(qi+1)%qs.length;qs[qi].classList.add('on');void ds[qi].offsetWidth;ds[qi].classList.add('on')},5000);
+
+// open/closed status using UK time
+(function(){
+  const H={1:[9,14],2:[9,14],5:[9,14],6:[9.5,14],0:[12.5,15]},names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=names.indexOf(p.weekday),t=+p.hour+(+p.minute)/60,el=document.getElementById('status'),txt=el.querySelector('span');
+  document.querySelectorAll('#hours tr')[(d+6)%7].classList.add('today');
+  const fmt=h=>`${Math.floor(h)}:${h%1?'30':'00'}`;
+  if(H[d]&&t>=H[d][0]&&t<H[d][1]){txt.textContent=`Open now · until ${fmt(H[d][1])}`}
+  else{el.classList.add('closed');let n=d,i=0;do{n=(n+1)%7;i++}while(!H[n]&&i<8);
+    const later=H[d]&&t<H[d][0];txt.textContent=later?`Closed now · opens today ${fmt(H[d][0])}`:`Closed now · opens ${names[n]} ${fmt(H[n][0])}`}
+})();
+
+// fork cursor: soft follow, pokes on click and drops golden crumbs
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const c=document.getElementById('cur');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const el=document.elementFromPoint(x,y);c.classList.toggle('hot',!!(el&&el.closest('a,button,.dish,.stat')))});
+  addEventListener('mousedown',()=>{c.classList.add('poke');for(let i=0;i<7;i++){const s=document.createElement('div');s.className='crumb';s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',(Math.random()*44-22)+'px');s.style.setProperty('--r',(Math.random()*360)+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}});
+  addEventListener('mouseup',()=>c.classList.remove('poke'));
+  (function loop(){cx+=(x-cx)*.32;cy+=(y-cy)*.32;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const box=document.getElementById('pan'),mobile=innerWidth<900;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,box.clientWidth/box.clientHeight,.1,100);
+cam.position.set(0,5.2,8.6);cam.lookAt(0,.2,0);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+box.appendChild(r.domElement);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xfff0dc,2.6);key.position.set(3,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+key.shadow.camera.left=key.shadow.camera.bottom=-5;key.shadow.camera.right=key.shadow.camera.top=5;scene.add(key);
+const warm=new THREE.PointLight(0xff8a4a,30,14);warm.position.set(-3,2.5,2);scene.add(warm);
+
+const pan=new THREE.Group();scene.add(pan);
+
+// cast-iron skillet
+const iron=new THREE.MeshPhysicalMaterial({color:0x1b1a1a,metalness:.6,roughness:.55,clearcoat:.3,clearcoatRoughness:.5});
+const P=[[0,0],[1.9,0],[2.05,.05],[2.15,.2],[2.25,.48],[2.3,.52],[2.22,.54],[2.1,.3],[2.0,.16],[1.88,.12],[0,.12]].map(([a,b])=>new THREE.Vector2(a,b));
+const skillet=new THREE.Mesh(new THREE.LatheGeometry(P,128),iron);skillet.castShadow=skillet.receiveShadow=true;pan.add(skillet);
+const hs=new THREE.Shape();hs.moveTo(0,-.22);hs.lineTo(2.3,-.16);hs.quadraticCurveTo(2.65,0,2.3,.16);hs.lineTo(0,.22);hs.lineTo(0,-.22);
+const hole=new THREE.Path();hole.absarc(2.15,0,.08,0,Math.PI*2,true);hs.holes.push(hole);
+const handle=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.1,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:4,curveSegments:24}),iron);
+handle.rotation.x=-Math.PI/2;handle.position.set(2.05,.42,0);handle.castShadow=true;pan.add(handle);
+
+// golden rosti with crispy texture + bump
+const tc=document.createElement('canvas');tc.width=tc.height=1024;const g=tc.getContext('2d');
+g.fillStyle='#c98a2e';g.fillRect(0,0,1024,1024);
+for(let i=0;i<5200;i++){const x=Math.random()*1024,y=Math.random()*1024,a=Math.random()*Math.PI,l=20+Math.random()*60;
+  const c=['#e8b04a','#b8741f','#f3cd6e','#8e5216','#d99a36'][i%5];g.strokeStyle=c;g.globalAlpha=.55;g.lineWidth=3+Math.random()*4;
+  g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+g.globalAlpha=1;
+const tex=new THREE.CanvasTexture(tc);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=r.capabilities.getMaxAnisotropy();
+const bump=new THREE.CanvasTexture(tc);
+const rostiGeo=new THREE.CylinderGeometry(1.55,1.6,.24,96,4);
+const pos=rostiGeo.attributes.position,v=new THREE.Vector3();
+for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);if(v.y>0.1){const rr=Math.hypot(v.x,v.z);v.y+=.05*Math.sin(v.x*6)*Math.cos(v.z*5)*(1-rr/1.7)}pos.setXYZ(i,v.x,v.y,v.z)}
+rostiGeo.computeVertexNormals();
+const rosti=new THREE.Mesh(rostiGeo,new THREE.MeshStandardMaterial({map:tex,bumpMap:bump,bumpScale:2.5,roughness:.55}));
+rosti.position.y=.26;rosti.castShadow=rosti.receiveShadow=true;pan.add(rosti);
+
+// fried egg: wobbly white + glossy yolk
+const ws=new THREE.Shape();const N=48;
+for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,rr=.95+.12*Math.sin(a*3)+.07*Math.sin(a*5+1);const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?ws.lineTo(x,y):ws.moveTo(x,y)}
+const white=new THREE.Mesh(new THREE.ExtrudeGeometry(ws,{depth:.04,bevelEnabled:true,bevelThickness:.05,bevelSize:.08,bevelSegments:6,curveSegments:48}),
+  new THREE.MeshPhysicalMaterial({color:0xfbf8f1,roughness:.25,clearcoat:.6,sheen:.4}));
+white.rotation.x=-Math.PI/2;white.position.set(.2,.44,.15);white.castShadow=true;pan.add(white);
+const yolk=new THREE.Mesh(new THREE.SphereGeometry(.36,64,32,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xf29a12,roughness:.12,clearcoat:1,clearcoatRoughness:.05,sheen:.3}));
+yolk.scale.y=.62;yolk.position.set(.25,.55,.1);pan.add(yolk);
+// herb flecks
+const herb=new THREE.MeshStandardMaterial({color:0x4f7a2e,roughness:.7});
+for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.06,.015,.04),herb);const a=Math.random()*6.28,rr=Math.random()*1.35;
+  m.position.set(Math.cos(a)*rr,.42+Math.random()*.03,Math.sin(a)*rr);m.rotation.y=Math.random()*3;pan.add(m)}
+// shadow catcher
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.25}));sh.rotation.x=-Math.PI/2;sh.position.y=-.01;sh.receiveShadow=true;scene.add(sh);
+
+// steam
+const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d');
+const rg=sg.createRadialGradient(128,128,0,128,128,128);rg.addColorStop(0,'rgba(255,255,255,.85)');rg.addColorStop(1,'rgba(255,255,255,0)');sg.fillStyle=rg;sg.fillRect(0,0,256,256);
+const st=new THREE.CanvasTexture(sc),puffs=[];
+for(let i=0;i<(mobile?14:22);i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthWrite:false,opacity:0}));s.userData={t:i/22,x:(Math.random()-.5)*2,z:(Math.random()-.5)*1.6};scene.add(s);puffs.push(s)}
+
+pan.scale.setScalar(mobile?.92:1);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clock=new THREE.Clock();let sy=0;
+(function loop(){
+  const t=reduce?2:clock.getElapsedTime();sy+=(Math.min(scrollY/innerHeight,1.4)-sy)*.08;
+  pan.rotation.y=-.6+t*.18+sy*1.4;
+  pan.rotation.x=Math.sin(t*.6)*.05+sy*.35;
+  pan.rotation.z=Math.sin(t*.5)*.04;
+  pan.position.y=Math.sin(t*1.0)*.08-sy*.8;
+  // little "sizzle" jiggle on the egg
+  white.position.y=.44+Math.max(0,Math.sin(t*9))*.004;yolk.scale.y=.62+Math.sin(t*3)*.015;
+  puffs.forEach((p,i)=>{p.userData.t=(p.userData.t+.0035)%1;const k=p.userData.t;
+    p.position.set(p.userData.x+Math.sin(k*4+i)*.3,pan.position.y+.6+k*3.2,p.userData.z);p.scale.setScalar(.5+k*1.8);p.material.opacity=Math.sin(k*Math.PI)*.22});
+  r.render(scene,cam);requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();r.setSize(box.clientWidth,box.clientHeight)});
+</script>
+</body>
+</html>
