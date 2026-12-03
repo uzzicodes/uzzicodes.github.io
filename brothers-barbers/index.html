@@ -328,7 +328,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const box=document.getElementById('razor'),mobile=innerWidth<900;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(mobile?34:30,box.clientWidth/box.clientHeight,.1,100);
-cam.position.set(0,.6,mobile?13:11.5);cam.lookAt(0,0,0);
+cam.position.set(0,.6,mobile?11.5:11.5);cam.lookAt(0,0,0);
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
 r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
@@ -362,7 +362,7 @@ const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.03,bevelEnabled:
 blade.position.z=-.015;bladePivot.add(blade);
 // tang with grip ridges
 for(let i=0;i<5;i++){const g=new THREE.Mesh(new THREE.BoxGeometry(.03,.06,.06),steel);g.position.set(.12+i*.07,-.2,0);bladePivot.add(g)}
-razor.position.x=0;razor.scale.setScalar(mobile?.62:.78);
+razor.position.x=0;razor.scale.setScalar(mobile?.95:.78);
 
 // floating copper sparks
 const N=mobile?70:130,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),sp=[];
