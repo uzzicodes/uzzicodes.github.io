@@ -345,7 +345,7 @@ const tc=cap(true);tc.position.y=2.15;pole.add(tc);
 const bc=cap(false);bc.rotation.x=Math.PI;bc.position.y=-2.15;pole.add(bc);
 const arm=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.5,32),chrome);arm.rotation.z=Math.PI/2;arm.position.set(-1.25,0,-.2);pole.add(arm);
 const plate=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.08,48),chrome);plate.rotation.z=Math.PI/2;plate.position.set(-2,0,-.2);pole.add(plate);
-pole.scale.setScalar(mobile?.82:.9);
+pole.scale.setScalar(mobile?.74:.72);
 const N=mobile?70:130,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),sp=[];
 for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*8;pp[i*3+1]=(Math.random()-.5)*7;pp[i*3+2]=(Math.random()-.5)*4-1;sp.push(.1+Math.random()*.3)}
 pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
