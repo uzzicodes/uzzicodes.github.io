@@ -280,7 +280,7 @@ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputCol
 scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
 const k=new THREE.DirectionalLight(0xffffff,2.6);k.position.set(3,5,6);scene.add(k);
 const rl=new THREE.PointLight(0xe1251b,30,16);rl.position.set(-3,-2,4);scene.add(rl);
-const steel=new THREE.MeshPhysicalMaterial({color:0xf1f3f5,metalness:1,roughness:.1,clearcoat:1,clearcoatRoughness:.05});
+const steel=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.85,roughness:.18,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.2});
 const black=new THREE.MeshPhysicalMaterial({color:0x111214,roughness:.35,clearcoat:.8});
 const red=new THREE.MeshPhysicalMaterial({color:0xe1251b,roughness:.3,clearcoat:1});
 const shears=new THREE.Group();scene.add(shears);
