@@ -51,7 +51,7 @@ h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 
 .sticker{position:absolute;width:132px;height:132px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;box-shadow:4px 4px 0 var(--ink);z-index:2;animation:bob 5s ease-in-out infinite}
 .sticker b{display:block;font-size:2.2rem;line-height:1;font-weight:800;letter-spacing:-.04em}
 .sticker span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.s1{right:4%;top:6%;transform:rotate(10deg)}.s2{left:2%;bottom:8%;background:var(--paper);width:116px;height:116px;transform:rotate(-8deg);animation-delay:-2.5s}
+.s1{right:4%;top:4%;transform:rotate(10deg)}.s2{left:4%;bottom:6%;background:var(--paper);width:116px;height:116px;transform:rotate(-8deg);animation-delay:-2.5s}
 @keyframes bob{50%{translate:0 -10px}}
 
 /* ticker */
@@ -163,12 +163,12 @@ nav .btn-red{box-shadow:4px 4px 0 #e0322f;border-color:#f4ede2}
 .heroWrap{background:radial-gradient(120% 90% at 70% 40%,#a8212a 0%,var(--wall) 45%,#5c1013 100%);color:#f4ede2;position:relative;overflow:hidden}
 .heroWrap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 120px);pointer-events:none}
 .heroWrap .lede{color:rgba(244,237,226,.78)}
-.heroWrap h1{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(3rem,7.4vw,7.2rem);line-height:.92;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.heroWrap h1{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(2.7rem,5.6vw,5.6rem);line-height:.92;text-shadow:0 6px 30px rgba(0,0,0,.35)}
 .heroWrap h1 .it{font-family:'Instrument Serif';text-transform:none;color:#ffd9a0;font-size:1.12em}
 .heroWrap .eyebrow b{background:#0f0c0b;color:#e0322f}
 .heroWrap .btn-red{background:#0f0c0b;border-color:#0f0c0b;box-shadow:4px 4px 0 #f4ede2}
 .heroWrap .btn-line{border-color:#f4ede2;color:#f4ede2}.heroWrap .btn-line:hover{background:#f4ede2;color:var(--wall)}
-.heroWrap .sticker{box-shadow:4px 4px 0 #0f0c0b}
+.heroWrap .sticker{box-shadow:4px 4px 0 #0f0c0b;color:#171311}
 .pole2d{position:absolute;bottom:0;width:26px;height:46%;border-radius:13px;border:3px solid #0f0c0b;background:repeating-linear-gradient(-35deg,#e0322f 0 14px,#fff 14px 28px,#2b55b8 28px 42px,#fff 42px 56px);background-size:100% 79px;animation:poleup 2.4s linear infinite;opacity:.9}
 .pole2d::before,.pole2d::after{content:"";position:absolute;left:-6px;right:-6px;height:16px;border-radius:8px;background:#0f0c0b}
 .pole2d::before{top:-10px}.pole2d::after{bottom:-10px}
@@ -317,7 +317,7 @@ import {FontLoader} from 'three/addons/loaders/FontLoader.js';
 import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
 const box=document.getElementById('zak'),mobile=innerWidth<900;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,box.clientWidth/box.clientHeight,.1,100);
-cam.position.set(0,.4,mobile?15:13.5);
+cam.position.set(0,.4,mobile?15:14.5);
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
 r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;box.appendChild(r.domElement);
@@ -339,7 +339,7 @@ let word=null;
 new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json',font=>{
   const tg=new TextGeometry("ZAK'S",{font,size:1.25,height:.55,curveSegments:12,bevelEnabled:true,bevelThickness:.08,bevelSize:.05,bevelSegments:6});
   tg.computeBoundingBox();tg.translate(-(tg.boundingBox.max.x+tg.boundingBox.min.x)/2,-(tg.boundingBox.max.y+tg.boundingBox.min.y)/2,-.27);
-  word=new THREE.Mesh(tg,[chrome,redM]);grp.add(word);
+  word=new THREE.Mesh(tg,[new THREE.MeshPhysicalMaterial({color:0xf4ede2,roughness:.25,clearcoat:1,clearcoatRoughness:.08}),new THREE.MeshPhysicalMaterial({color:0x0f0c0b,roughness:.3,clearcoat:.6})]);grp.add(word);
 });
 // little floating chrome balls
 const orbit=new THREE.Group();orbit.rotation.x=Math.PI/2.4;grp.add(orbit);const balls=[];for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12+Math.random()*.12,32,32),i%3?chrome:redM);m.userData={a:i/9*6.28};orbit.add(m);balls.push(m)}
