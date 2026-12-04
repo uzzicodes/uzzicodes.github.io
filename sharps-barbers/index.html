@@ -5,306 +5,319 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sharps Barber Shop · Harristown, Toowoomba</title>
 <meta name="description" content="Sharps Barber Shop, 3/148-150 Drayton Rd, Harristown, Toowoomba. Precise fades, beard trims, kids cuts and a hot towel finish.">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#f6f5f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f5;--ink:#0d0d0e;--dim:rgba(13,13,14,.58);--red:#e1251b;--grid:rgba(13,13,14,.06);--line:rgba(13,13,14,.12);--ease:cubic-bezier(.16,1,.3,1);--sb:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f6f5f2;--ink:#0c0c0d;--dim:rgba(12,12,13,.56);--red:#e1251b;--line:rgba(12,12,13,.12);--ease:cubic-bezier(.16,1,.3,1);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55;
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.mono{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.u{font-family:'Unbounded',sans-serif}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,20px);background:rgba(247,247,245,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:1.3rem;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
-.logo svg{width:26px;height:26px}
-nav ul{display:flex;gap:30px;list-style:none}
-nav ul a{opacity:.6;transition:opacity .3s}nav ul a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font-weight:600;font-size:.95rem;border:1px solid var(--ink);border-radius:4px;position:relative;overflow:hidden;transition:color .4s var(--ease)}
-.btn span,.btn svg{position:relative;z-index:1}.btn svg{width:18px;height:18px}
-.btn::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
-.btn:hover::before{transform:scaleX(1);transform-origin:left}
-.btn-ink{background:var(--ink);color:var(--bg)}.btn-ink:hover{color:#fff}
-.btn-line:hover{color:#fff;border-color:var(--red)}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px -12px rgba(0,0,0,.25)}
+nav a{padding:10px 16px;border-radius:999px;font-weight:600;font-size:.88rem;transition:background .3s}
+nav a:hover{background:rgba(12,12,13,.06)}
+nav .wa{background:var(--ink);color:#fff}nav .wa:hover{background:var(--red)}
+nav .mk{font-family:'Unbounded';font-weight:900;letter-spacing:-.02em}
 
-/* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px max(5vw,20px) 50px;gap:20px;position:relative}
-.coord{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
-.coord b{color:var(--red);font-weight:600}
-h1{font-weight:700;font-size:clamp(3.2rem,7.4vw,7rem);line-height:.92;letter-spacing:-.055em;margin:22px 0 24px}
-h1 .r{color:var(--red)}
-.scr{display:inline-block;white-space:nowrap}
-.lede{max-width:430px;color:var(--dim);font-size:1.1rem;margin-bottom:30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.lab{position:relative;height:min(78vh,700px);min-height:420px}
-#shears{position:absolute;inset:-8% -10%;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent)}
-.hud{position:absolute;inset:6% 4%;pointer-events:none}
-.hud i{position:absolute;width:28px;height:28px;border:2px solid var(--ink)}
-.hud i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hud i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.hud i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.hud i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.read{position:absolute;padding:10px 12px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:4px;line-height:1.6}
-.read b{color:var(--red)}
-.r1{left:6%;top:12%}.r2{right:6%;bottom:12%}
-.r2 .big{display:block;font-family:'Space Grotesk';font-size:2.2rem;font-weight:700;letter-spacing:-.04em;line-height:1;text-transform:none;color:var(--ink)}
+/* HERO: shears cut the wordmark */
+.cut{height:220vh;position:relative}
+.cutStick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.half{position:absolute;left:0;right:0;font-family:'Unbounded';font-weight:900;font-size:clamp(4.5rem,21vw,22rem);letter-spacing:-.06em;line-height:1;text-align:center;will-change:transform}
+.half.top{clip-path:inset(0 0 50% 0)}
+.half.bot{clip-path:inset(50% 0 0 0);color:var(--ink)}
+.half.bot span{color:var(--red)}
+.half.top span{color:var(--red)}
+.slit{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0)}
+#shears{position:absolute;inset:0;z-index:2}
+.heroMeta{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:3}
+.heroMeta p{max-width:380px;font-size:1.05rem;color:var(--dim)}
+.heroMeta .tag{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border:1px solid var(--line);font-weight:600;font-size:.85rem}
+.chip i{width:8px;height:8px;border-radius:50%;background:#16b35a}
+.chip.off i{background:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;transition:transform .5s var(--ease),background .3s}
+.btn svg{width:18px;height:18px}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--red);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
+.scrollhint{position:absolute;top:50%;left:50%;translate:-50% 0;margin-top:min(14vw,170px);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);z-index:3;transition:opacity .4s}
 
-.strip{border-block:1px solid var(--ink);background:var(--ink);color:var(--bg);overflow:hidden;padding:14px 0}
-.strip div{display:flex;width:max-content;animation:mq 30s linear infinite}
-.strip p{white-space:nowrap;padding-right:2rem}
-.strip b{color:var(--red);margin:0 1rem}
+/* RITUAL: pinned scroll story */
+.ritual{height:320vh;position:relative;background:var(--ink);color:#fff}
+.rStick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 max(5vw,20px);gap:40px;overflow:hidden}
+.rLeft .k{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:24px}
+.rLeft h2{font-family:'Unbounded';font-weight:800;font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.05em;line-height:.95}
+.prog{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;opacity:.28;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step b{font-family:'Unbounded';font-size:1.5rem;color:var(--red)}
+.step h3{font-size:1.4rem;font-weight:600}
+.step p{color:rgba(255,255,255,.6);max-height:0;overflow:hidden;transition:max-height .8s var(--ease)}
+.step.on p{max-height:120px}
+.rRight{position:relative;height:72vh}
+.bigN{position:absolute;inset:0;display:grid;place-items:center;font-family:'Unbounded';font-weight:900;font-size:clamp(10rem,30vw,28rem);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18)}
+.bigN span{position:absolute;transition:transform 1s var(--ease),opacity .6s}
+.orb{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(225,37,27,.35) 40%,rgba(225,37,27,0) 70%);filter:blur(10px);animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.08)}}
+.rLine{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:40px;height:2px;background:rgba(255,255,255,.12)}
+.rLine i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+
+section{padding:clamp(80px,12vw,150px) max(5vw,20px)}
+.sTitle{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.sTitle h2{font-family:'Unbounded';font-weight:800;font-size:clamp(2.2rem,5.4vw,4.6rem);letter-spacing:-.05em;line-height:.95}
+.sTitle h2 span{color:var(--red)}
+.sTitle p{max-width:360px;color:var(--dim)}
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:1.1s var(--ease)}.rv.in{opacity:1;transform:none}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:210px;gap:14px}
+.tile{border-radius:28px;padding:28px;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;transition:transform .7s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+.tile h3{font-family:'Unbounded';font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1.05}
+.tile p{color:var(--dim);margin-top:6px;max-width:340px}
+.tile .n{position:absolute;top:22px;left:26px;font-size:.78rem;font-weight:600;letter-spacing:.14em;color:var(--dim)}
+.t1{grid-column:span 4;grid-row:span 2;background:var(--ink);color:#fff}.t1 p{color:rgba(255,255,255,.6)}.t1 h3{font-size:clamp(2rem,4vw,3.4rem)}
+.t1 .art{position:absolute;right:-40px;top:-40px;width:360px;height:360px;border-radius:50%;background:conic-gradient(from 0deg,var(--red),#ff8a7a,var(--red));filter:blur(50px);opacity:.55;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t2{grid-column:span 2;background:var(--red);color:#fff}.t2 p{color:rgba(255,255,255,.8)}
+.t3{grid-column:span 2}
+.t4{grid-column:span 2;background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,255,255,.5));backdrop-filter:blur(12px)}
+.t5{grid-column:span 2;display:grid;place-items:center;text-align:center}
+.t5 b{font-family:'Unbounded';font-weight:900;font-size:4rem;letter-spacing:-.05em;line-height:1}
+.t6{grid-column:span 4;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.t6 h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+
+/* quote marquees */
+.quotes{padding:0 0 clamp(60px,10vw,120px)}
+.mq{overflow:hidden;padding:14px 0}
+.mq div{display:flex;gap:16px;width:max-content;animation:mq 40s linear infinite}
+.mq.rev div{animation-direction:reverse}
+.mq p{flex:none;padding:22px 30px;border-radius:999px;font-family:'Unbounded';font-weight:500;font-size:clamp(1.05rem,2.2vw,1.6rem);letter-spacing:-.03em;white-space:nowrap;border:1px solid var(--line);background:#fff}
+.mq p:nth-child(even){background:var(--ink);color:#fff}
+.mq p em{font-style:normal;color:var(--red)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-section{padding:clamp(80px,12vw,140px) max(5vw,20px)}
-.sh{display:grid;grid-template-columns:220px 1fr;gap:20px;margin-bottom:54px;align-items:start}
-.sh .mono{color:var(--red);padding-top:12px}
-h2{font-weight:700;font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.05em}
-.rv{opacity:0;transform:translateY(36px);transition:1.1s var(--ease)}.rv.in{opacity:1;transform:none}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}
+.card{border-radius:28px;padding:34px;background:#fff;border:1px solid var(--line)}
+.card h3{font-family:'Unbounded';font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em;line-height:1;margin:18px 0 22px}
+.hrs{display:grid;grid-template-columns:1fr auto;row-gap:10px;font-size:.98rem}
+.hrs span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.hrs .now{color:var(--red);font-weight:700}
+.map{border-radius:28px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) contrast(1.05)}
 
-/* spec cards */
-.specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
-.spec{padding:30px 24px 26px;border-right:1px solid var(--ink);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.spec:last-child{border-right:0}
-.spec .id{display:flex;justify-content:space-between}
-.spec h3{font-size:1.7rem;letter-spacing:-.04em;line-height:1.05;margin:60px 0 10px}
-.spec p{color:var(--dim)}
-.spec::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
-.spec.in::after{transform:none}
-.spec svg{width:44px;height:44px;stroke:var(--ink);stroke-width:1.4;fill:none}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin-top:20px}
-.stat{padding:30px 24px;border-right:1px solid var(--ink)}.stat:last-child{border-right:0}
-.stat b{display:block;font-size:clamp(3.4rem,8vw,6rem);font-weight:700;letter-spacing:-.06em;line-height:.9}
-.stat b em{font-style:normal;color:var(--red)}
-
-/* console reviews */
-.console{background:var(--ink);color:#e9e9e6;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
-.console .top{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
-.console .top i{width:11px;height:11px;border-radius:50%;background:#444}.console .top i:first-child{background:var(--red)}
-.console .top span{margin-left:10px;opacity:.6}
-.console pre{font-family:'JetBrains Mono',monospace;font-size:clamp(.88rem,1.6vw,1.05rem);line-height:1.9;padding:26px 24px;min-height:300px;white-space:pre-wrap}
-.console .k{color:var(--red)}.console .s{color:#ffd166}.console .c{opacity:.5}
-.caret{display:inline-block;width:9px;height:1.1em;background:#e9e9e6;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* status */
-.status{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
-.panel{padding:34px 28px;background:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
-.panel+.panel{border-left:1px solid var(--ink)}
-.live{display:inline-flex;align-items:center;gap:10px}
-.live i{width:10px;height:10px;border-radius:50%;background:#18b85a;animation:pulse 1.6s infinite}
-.live.off i{background:var(--red);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(24,184,90,0)}}
-.panel h3{font-size:clamp(2.2rem,4.5vw,3.6rem);letter-spacing:-.05em;line-height:1;margin:18px 0 26px}
-table{width:100%;border-collapse:collapse}
-td{padding:11px 0;border-bottom:1px dashed var(--line)}td:last-child{text-align:right;font-family:'JetBrains Mono';font-size:.9rem}
-tr.now td{color:var(--red);font-weight:700}
-.map{position:relative;min-height:420px;padding:0}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.1)}
-.map .pin{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border:2px solid var(--red);border-radius:50%;pointer-events:none;animation:ping 2s var(--ease) infinite}
-@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
-
-.outro{text-align:center}
-.outro h2{font-size:clamp(3rem,10vw,9rem)}
-.outro p{color:var(--dim);margin:16px auto 30px;max-width:440px}
-footer{border-top:1px solid var(--ink);padding:26px max(5vw,20px) calc(28px + var(--sb));display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.end{background:var(--red);color:#fff;text-align:center;padding:clamp(90px,14vw,170px) 20px}
+.end h2{font-family:'Unbounded';font-weight:900;font-size:clamp(3rem,11vw,10rem);letter-spacing:-.06em;line-height:.9}
+.end p{margin:18px auto 30px;max-width:420px;opacity:.85}
+.end .btn-ink:hover{background:#fff;color:var(--ink)}
+footer{padding:26px max(5vw,20px) calc(28px + var(--sb));display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.88rem;color:var(--dim)}
 .bar{display:none}
 
-/* crosshair cursor */
-#cx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
-#cx .h,#cx .v{position:absolute;background:var(--red)}
-#cx .h{width:34px;height:1.5px;left:-17px;top:0}#cx .v{width:1.5px;height:34px;left:0;top:-17px}
-#cx .o{position:absolute;width:22px;height:22px;left:-11px;top:-11px;border:1.5px solid var(--ink);border-radius:50%;transition:transform .35s var(--ease)}
-#cx .t{position:absolute;left:16px;top:12px;white-space:nowrap;color:var(--ink);background:rgba(247,247,245,.85);padding:2px 5px;font-size:.66rem}
-#cx.hot .o{transform:scale(1.9);border-color:var(--red)}
-.ripple{position:fixed;width:20px;height:20px;margin:-10px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:998;animation:rp .6s var(--ease) forwards}
-@keyframes rp{to{transform:scale(4);opacity:0}}
+/* scissors cursor + cut-line trail */
+#cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;z-index:999;transition:scale .3s var(--ease)}
+#cur.hot{scale:1.35}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:998}
 @media (hover:hover) and (pointer:fine){*{cursor:none!important}}
-@media (hover:none),(pointer:coarse){#cx{display:none}}
+@media (hover:none),(pointer:coarse){#cur,#trail{display:none}}
 
 @media(max-width:900px){
- nav ul{display:none}nav .btn{min-height:42px;padding:0 16px;font-size:.85rem}
- .hero{grid-template-columns:1fr;padding-top:86px;min-height:auto}
- .lab{order:-1;height:46svh;min-height:320px}
- .r1{left:2%;top:4%}.r2{right:2%;bottom:4%}.r2 .big{font-size:1.6rem}
- h1{font-size:clamp(3rem,14vw,4.6rem)}
- .cta .btn{flex:1}
- .sh{grid-template-columns:1fr;margin-bottom:30px}
- .specs{grid-template-columns:1fr 1fr}.spec{min-height:230px;border-bottom:1px solid var(--ink)}.spec:nth-child(2n){border-right:0}.spec h3{margin-top:34px;font-size:1.35rem}
- .stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--ink)}
- .status{grid-template-columns:1fr}.panel+.panel{border-left:0;border-top:1px solid var(--ink)}.map{min-height:300px}
+ nav{top:auto;bottom:calc(12px + var(--sb));display:none}
+ .cut{height:180vh}
+ .heroMeta{flex-direction:column;align-items:flex-start;bottom:110px}
+ .heroMeta .tag{align-items:flex-start;text-align:left}
+ .scrollhint{display:none}
+ .ritual{height:auto}.rStick{position:static;height:auto;grid-template-columns:1fr;padding:80px 22px}
+ .rRight{display:none}.step{opacity:1}.step p{max-height:none}.rLine{display:none}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+ .tile{min-height:170px;grid-column:span 2!important;grid-row:auto!important}
+ .t2,.t3,.t4,.t5{grid-column:span 1!important}
+ .t1{min-height:280px}.tile h3{font-size:1.15rem}.t5 b{font-size:2.6rem}
+ .visit{grid-template-columns:1fr}.map,.map iframe{min-height:300px}
  footer{padding-bottom:calc(110px + var(--sb));flex-direction:column}
- .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));z-index:60;padding:6px;border-radius:8px;background:rgba(247,247,245,.85);backdrop-filter:blur(14px);border:1px solid var(--ink);transform:translateY(150%);transition:transform .8s var(--ease)}
- .bar.show{transform:none}
- .bar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:5px;font-size:.74rem;font-weight:600}
- .bar a svg{width:20px;height:20px}.bar a.main{background:var(--ink);color:#fff}
+ .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));z-index:60;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -10px rgba(0,0,0,.3)}
+ .bar a{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border-radius:999px;font-size:.8rem;font-weight:600}
+ .bar a svg{width:18px;height:18px}.bar a.main{background:var(--ink);color:#fff}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}.bar{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
 <nav>
-  <a href="#" class="logo"><svg viewBox="0 0 26 26" fill="none" stroke="#0d0d0e" stroke-width="1.6"><circle cx="7" cy="20" r="4"/><circle cx="19" cy="20" r="4"/><path d="M9.5 17 21 3M16.5 17 5 3"/><circle cx="13" cy="11" r="1.2" fill="#e1251b" stroke="none"/></svg>Sharps</a>
-  <ul class="mono"><li><a href="#services">[01] Services</a></li><li><a href="#reports">[02] Reviews</a></li><li><a href="#status">[03] Hours</a></li></ul>
-  <a class="btn btn-ink" href="https://wa.me/61413294780" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+  <a href="#" class="mk">SHARPS</a><a href="#ritual">Ritual</a><a href="#services">Services</a><a href="#visit">Visit</a>
+  <a class="wa" href="https://wa.me/61413294780" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 
-<header class="hero">
-  <div>
-    <div class="coord mono rv"><span><b>●</b> Drayton Rd, Harristown</span><span>27.59°S 151.93°E</span></div>
-    <h1 class="rv"><span class="scr" data-t="Precision">Precision</span><br><span class="scr" data-t="cuts.">cuts.</span><br><span class="r scr" data-t="Fair prices.">Fair prices.</span></h1>
-    <p class="lede rv">A spotless studio in Harristown. Careful fades, beard work and a hot towel finish, from barbers who sweat the detail.</p>
-    <div class="cta rv">
-      <a class="btn btn-ink" href="https://wa.me/61413294780" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>Message Sharps</span></a>
-      <a class="btn btn-line" href="#services"><span>See services</span></a>
+<div class="cut" id="cut">
+  <div class="cutStick">
+    <div class="word" aria-hidden="true">
+      <div class="half top">SHARP<span>S</span></div>
+      <div class="half bot">SHARP<span>S</span></div>
+      <i class="slit" id="slit"></i>
     </div>
-  </div>
-  <div class="lab rv">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sharps Barber Shop, Harristown, Toowoomba</h1>
     <div id="shears" aria-hidden="true"></div>
-    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="read mono r1">Blade angle <b id="ang">00°</b><br>Finish: <b>hot towel</b></div>
-    <div class="read mono r2"><span class="big">4.7★</span>37 Google reviews</div>
-  </div>
-</header>
-
-<div class="strip mono" aria-hidden="true"><div>
-  <p>Skin fades <b>/</b> Beard trims <b>/</b> Hot towel finish <b>/</b> Kids cuts <b>/</b> Spotless studio <b>/</b> Harristown QLD <b>/</b></p>
-  <p>Skin fades <b>/</b> Beard trims <b>/</b> Hot towel finish <b>/</b> Kids cuts <b>/</b> Spotless studio <b>/</b> Harristown QLD <b>/</b></p>
-</div></div>
-
-<section id="services">
-  <div class="sh"><span class="mono rv">[01] Services</span><h2 class="rv"><span class="scr" data-t="Every cut,">Every cut,</span><br><span class="scr" data-t="measured twice.">measured twice.</span></h2></div>
-  <div class="specs">
-    <div class="spec rv"><div class="id mono"><span>S-01</span><span>Cut</span></div><svg viewBox="0 0 44 44"><circle cx="12" cy="34" r="6"/><circle cx="32" cy="34" r="6"/><path d="M16 30 36 6M28 30 8 6"/></svg><div><h3>Fades &amp; haircuts</h3><p>Clean, precise fades and classic cuts with real attention to detail.</p></div></div>
-    <div class="spec rv"><div class="id mono"><span>S-02</span><span>Beard</span></div><svg viewBox="0 0 44 44"><path d="M8 14c6 0 8 4 14 4s8-4 14-4M10 22c3 9 7 14 12 14s9-5 12-14"/></svg><div><h3>Beard trims</h3><p>Shaped and lined up so it looks sharp from every angle.</p></div></div>
-    <div class="spec rv"><div class="id mono"><span>S-03</span><span>Finish</span></div><svg viewBox="0 0 44 44"><path d="M8 26c4-2 6 2 10 0s6-2 10 0 6 2 8 0M12 18c2-3 3-6 0-10M22 18c2-3 3-6 0-10M32 18c2-3 3-6 0-10"/></svg><div><h3>Hot towel finish</h3><p>A warm towel and moisturiser to finish your cut properly.</p></div></div>
-    <div class="spec rv"><div class="id mono"><span>S-04</span><span>Kids</span></div><svg viewBox="0 0 44 44"><circle cx="22" cy="17" r="8"/><path d="M10 38c2-7 7-10 12-10s10 3 12 10"/></svg><div><h3>Kids cuts</h3><p>Patient and gentle, from their very first haircut.</p></div></div>
-  </div>
-  <div class="stats">
-    <div class="stat rv"><b data-c="4.7">0</b><span class="mono">Google rating</span></div>
-    <div class="stat rv"><b data-c="37">0</b><span class="mono">Google reviews</span></div>
-    <div class="stat rv"><b>6<em>/7</em></b><span class="mono">days open</span></div>
-  </div>
-</section>
-
-<section id="reports" style="padding-top:0">
-  <div class="sh"><span class="mono rv">[02] Reviews</span><h2 class="rv"><span class="scr" data-t="Field reports.">Field reports.</span></h2></div>
-  <div class="console rv"><div class="top mono"><i></i><i></i><i></i><span>sharps@harristown ~ reviews</span></div><pre id="term"></pre></div>
-</section>
-
-<section id="status" style="padding-top:0">
-  <div class="sh"><span class="mono rv">[03] Hours</span><h2 class="rv"><span class="scr" data-t="Come in.">Come in.</span></h2></div>
-  <div class="status rv">
-    <div class="panel">
-      <span class="live mono" id="live"><i></i><span id="lt">Checking…</span></span>
-      <h3>148-150 Drayton Rd, Harristown</h3>
-      <table id="hrs"></table>
-      <div class="cta" style="margin-top:26px">
-        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=Sharps+barber+shop+148-150+Drayton+Rd+Harristown+QLD+4350" target="_blank" rel="noopener"><span>Directions</span></a>
-        <a class="btn btn-line" href="tel:+61413294780"><span>0413 294 780</span></a>
+    <div class="scrollhint" id="hint">Scroll to cut</div>
+    <div class="heroMeta">
+      <p>A spotless studio on Drayton Road, Harristown. Careful fades, beard work and a hot towel finish, from barbers who sweat the detail.</p>
+      <div class="tag">
+        <span class="chip" id="chip"><i></i><span id="chipT">Checking hours…</span></span>
+        <a class="btn btn-ink" href="https://wa.me/61413294780" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Message Sharps</a>
       </div>
     </div>
-    <div class="panel map"><iframe loading="lazy" title="Map to Sharps Barber Shop" src="https://maps.google.com/maps?q=Sharps%20barber%20shop%2C%20148-150%20Drayton%20Rd%2C%20Harristown%20QLD%204350&z=16&output=embed"></iframe><span class="pin"></span></div>
+  </div>
+</div>
+
+<div class="ritual" id="ritual">
+  <div class="rStick">
+    <div class="rLeft">
+      <div class="k">The Sharps ritual</div>
+      <h2>Three steps to<br>walking out sharp.</h2>
+      <div class="prog">
+        <div class="step on" data-s="0"><b>01</b><div><h3>Consult</h3><p>Tell us what you want. We listen properly, so it comes out exactly how you pictured it.</p></div></div>
+        <div class="step" data-s="1"><b>02</b><div><h3>Cut</h3><p>Precise fades, clean lines and real attention to detail, even around sensitive areas.</p></div></div>
+        <div class="step" data-s="2"><b>03</b><div><h3>Hot towel finish</h3><p>A warm towel and moisturiser to finish it off. The part regulars always mention.</p></div></div>
+      </div>
+    </div>
+    <div class="rRight" aria-hidden="true"><div class="orb"></div><div class="bigN"><span id="n0">01</span><span id="n1" style="opacity:0;transform:translateY(40%)">02</span><span id="n2" style="opacity:0;transform:translateY(40%)">03</span></div></div>
+    <div class="rLine" aria-hidden="true"><i id="rl"></i></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="sTitle"><h2 class="rv">Everything<br>you need, <span>sharp.</span></h2><p class="rv">Message us on WhatsApp for prices or to check how busy we are.</p></div>
+  <div class="bento">
+    <div class="tile t1 rv"><span class="art"></span><span class="n">01 / SIGNATURE</span><h3>Fades &amp;<br>haircuts</h3><p>Clean, precise fades and classic cuts with real attention to detail.</p></div>
+    <div class="tile t2 rv"><span class="n" style="color:rgba(255,255,255,.7)">02</span><h3>Hot towel finish</h3><p>Warm towel and moisturiser to finish every cut properly.</p></div>
+    <div class="tile t3 rv"><span class="n">03</span><h3>Beard trims</h3><p>Shaped and lined up, sharp from every angle.</p></div>
+    <div class="tile t4 rv"><span class="n">04</span><h3>Kids cuts</h3><p>Patient and gentle, from their very first haircut.</p></div>
+    <div class="tile t5 rv"><div><b>4.7★</b><p>37 Google reviews</p></div></div>
+    <div class="tile t6 rv"><div><span class="n">05</span><h3>Spotlessly clean.<br>Fairly priced.</h3></div><a class="btn btn-ink" href="https://wa.me/61413294780" target="_blank" rel="noopener">Ask about prices</a></div>
   </div>
 </section>
 
-<section class="outro">
-  <h2 class="rv"><span class="scr" data-t="Stay sharp.">Stay sharp.</span></h2>
-  <p class="rv">Message us on WhatsApp to check the wait, or just come in.</p>
-  <div class="cta rv" style="justify-content:center"><a class="btn btn-ink" href="https://wa.me/61413294780" target="_blank" rel="noopener"><span>WhatsApp Sharps</span></a></div>
+<div class="quotes" aria-label="Customer reviews">
+  <div class="mq"><div>
+    <p>“Best barber ever, <em>cheap prices</em>”</p><p>“Shop is <em>spotlessly clean</em>”</p><p>“He paid so much attention to <em>detail</em>”</p><p>“Great with my <em>2.5yo son</em>”</p>
+    <p>“Best barber ever, <em>cheap prices</em>”</p><p>“Shop is <em>spotlessly clean</em>”</p><p>“He paid so much attention to <em>detail</em>”</p><p>“Great with my <em>2.5yo son</em>”</p>
+  </div></div>
+  <div class="mq rev"><div>
+    <p>“Great service at <em>fair prices</em>”</p><p>“Very professional and <em>friendly</em>”</p><p>“Highly recommend this <em>barber shop</em>”</p><p>“Hot towel and moisturiser <em>tops it off</em>”</p>
+    <p>“Great service at <em>fair prices</em>”</p><p>“Very professional and <em>friendly</em>”</p><p>“Highly recommend this <em>barber shop</em>”</p><p>“Hot towel and moisturiser <em>tops it off</em>”</p>
+  </div></div>
+</div>
+
+<section id="visit" style="padding-top:0">
+  <div class="sTitle"><h2 class="rv">Find <span>us.</span></h2></div>
+  <div class="visit">
+    <div class="card rv">
+      <span class="chip" id="chip2"><i></i><span id="chipT2">…</span></span>
+      <h3>3/148-150 Drayton Rd, Harristown</h3>
+      <div class="hrs" id="hrs"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=Sharps+barber+shop+148-150+Drayton+Rd+Harristown+QLD+4350" target="_blank" rel="noopener">Directions</a>
+        <a class="btn btn-ghost" href="tel:+61413294780">0413 294 780</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe loading="lazy" title="Map to Sharps Barber Shop" src="https://maps.google.com/maps?q=Sharps%20barber%20shop%2C%20148-150%20Drayton%20Rd%2C%20Harristown%20QLD%204350&z=16&output=embed"></iframe></div>
+  </div>
 </section>
 
-<footer class="mono"><span>Sharps Barber Shop</span><span>3/148-150 Drayton Rd, Harristown QLD 4350</span><span>© 2026</span></footer>
+<div class="end">
+  <h2 class="rv">STAY<br>SHARP.</h2>
+  <p class="rv">Message us on WhatsApp to check the wait, or just come in.</p>
+  <a class="btn btn-ink rv" href="https://wa.me/61413294780" target="_blank" rel="noopener">WhatsApp Sharps</a>
+</div>
+<footer><span>Sharps Barber Shop</span><span>3/148-150 Drayton Rd, Harristown QLD 4350</span><span>© 2026</span></footer>
 
-<div class="bar" id="bar">
+<div class="bar">
   <a href="tel:+61413294780"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
   <a class="main" href="https://wa.me/61413294780" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=Sharps+barber+shop+148-150+Drayton+Rd+Harristown+QLD+4350" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
 </div>
 
-<div id="cx" class="mono" aria-hidden="true"><span class="h"></span><span class="v"></span><span class="o"></span><span class="t" id="cxt"></span></div>
+<canvas id="trail" aria-hidden="true"></canvas>
+<svg id="cur" viewBox="0 0 30 30" aria-hidden="true"><g id="cA"><path d="M15 15 L28 4" stroke="#0c0c0d" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="22" r="4" fill="none" stroke="#e1251b" stroke-width="2.2"/><path d="M15 15 L11 19" stroke="#e1251b" stroke-width="2.2"/></g><g id="cB"><path d="M15 15 L2 4" stroke="#0c0c0d" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="4" fill="none" stroke="#e1251b" stroke-width="2.2"/><path d="M15 15 L19 19" stroke="#e1251b" stroke-width="2.2"/></g></svg>
 
 <script>
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,bar=document.getElementById('bar');
-addEventListener('scroll',()=>bar.classList.toggle('show',scrollY>innerHeight*.4),{passive:true});
-// decode / scramble effect
-const G='!<>-_\\/[]{}—=+*^?#ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789';
-function scramble(el){if(reduce||el.dataset.done)return;el.dataset.done=1;const t=el.dataset.t;let f=0;const tot=t.length*3+10;
-  (function step(){let o='';for(let i=0;i<t.length;i++){const s=i*3;o+=f>=s+8||t[i]===' '?t[i]:(f>=s?G[Math.random()*G.length|0]:' ')}el.textContent=o;if(++f<=tot)requestAnimationFrame(step);else el.textContent=t})()}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
-  e.target.querySelectorAll('.scr').forEach(scramble);if(e.target.classList.contains('scr'))scramble(e.target);
-  e.target.querySelectorAll('[data-c]').forEach(cnt);if(e.target.querySelector('#term'))typeTerm();io.unobserve(e.target)}),{threshold:.2});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
-function cnt(el){const t=+el.dataset.c,dec=t%1?1:0;if(reduce){el.textContent=t;return}let s=null;const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1600,1);el.textContent=(t*(1-Math.pow(1-p,4))).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-// console typing
-let typed=false;function typeTerm(){if(typed)return;typed=true;const L=[
- ['c','$ cat reviews.log --stars 5'],['',''],
- ['k','> '],['s','"Best barber ever, cheap prices."'],['',''],
- ['k','> '],['s','"Shop is spotlessly clean."'],['',''],
- ['k','> '],['s','"He paid so much attention to detail."'],['',''],
- ['k','> '],['s','"Great with my 2.5yo son."'],['',''],
- ['c','$ rating --avg'],['k','4.7 ★  (37 Google reviews)']];
- const pre=document.getElementById('term');let html='',li=0,ci=0;
- const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- (function tick(){if(li>=L.length){pre.innerHTML=html+'<span class="caret"></span>';return}
-  const [cls,txt]=L[li];if(txt===''){html+='\n';li++;setTimeout(tick,60);return}
-  if(reduce){html+=`<span class="${cls}">${esc(txt)}</span>`+(cls==='k'&&txt==='> '?'':'\n');li++;tick();return}
-  ci++;const part=txt.slice(0,ci);pre.innerHTML=html+`<span class="${cls}">${esc(part)}</span><span class="caret"></span>`;
-  if(ci>=txt.length){html+=`<span class="${cls}">${esc(txt)}</span>`+(cls==='k'&&txt==='> '?'':'\n');li++;ci=0;setTimeout(tick,cls==='k'?40:260)}else setTimeout(tick,22)})()}
-// hours + live status (Australia/Brisbane)
+window.SH={p:0};const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,mobile=innerWidth<900;
+const cut=document.getElementById('cut'),top_=document.querySelector('.half.top'),bot=document.querySelector('.half.bot'),slit=document.getElementById('slit'),hint=document.getElementById('hint');
+const rit=document.getElementById('ritual'),steps=[...document.querySelectorAll('.step')],nums=[0,1,2].map(i=>document.getElementById('n'+i)),rl=document.getElementById('rl');
+function onScroll(){
+  const r=cut.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);SH.p=p;
+  const sl=Math.min(p/.35,1),sep=Math.max((p-.35)/.65,0);
+  slit.style.transform=`scaleX(${sl})`;
+  top_.style.transform=`translate(${-sep*18}vw,${-sep*16}vh) rotate(${-sep*6}deg)`;
+  bot.style.transform=`translate(${sep*18}vw,${sep*16}vh) rotate(${sep*6}deg)`;
+  hint.style.opacity=p>.05?0:1;
+  if(!mobile){const q=rit.getBoundingClientRect(),rp=Math.min(Math.max(-q.top/(q.height-innerHeight),0),1),s=Math.min(2,Math.floor(rp*3));
+    steps.forEach((el,i)=>el.classList.toggle('on',i===s));nums.forEach((el,i)=>{el.style.opacity=i===s?1:0;el.style.transform=`translateY(${(i-s)*40}%)`});rl.style.transform=`scaleX(${rp})`}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
+// hours (Australia/Brisbane)
 (function(){const H={1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[9,14.5]},N=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],F=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Brisbane',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
- const d=N.indexOf(p.weekday),t=(+p.hour%24)+(+p.minute)/60,fm=h=>`${String(Math.floor(h)).padStart(2,'0')}:${h%1?'30':'00'}`;
- document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${F[i]}</td><td>${H[i]?fm(H[i][0])+' – '+fm(H[i][1]):'CLOSED'}</td></tr>`).join('');
- const open=H[d]&&t>=H[d][0]&&t<H[d][1],lv=document.getElementById('live');
- let txt;if(open)txt=`Status: open · until ${fm(H[d][1])}`;else{if(H[d]&&t<H[d][0])txt=`Status: closed · opens ${fm(H[d][0])} today`;else{let n=d,k=0;do{n=(n+1)%7;k++}while(!H[n]&&k<8);txt=`Status: closed · opens ${N[n]} ${fm(H[n][0])}`}lv.classList.add('off')}
- document.getElementById('lt').textContent=txt})();
-// crosshair cursor with live coordinates
-(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const c=document.getElementById('cx'),tx=document.getElementById('cxt');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const el=document.elementFromPoint(x,y);c.classList.toggle('hot',!!(el&&el.closest('a,.spec,.stat')));tx.textContent=`x${String(Math.round(x)).padStart(4,'0')} y${String(Math.round(y+scrollY)).padStart(4,'0')}`});
- addEventListener('mousedown',()=>{const r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),600)});
- (function l(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})()})();
+ const d=N.indexOf(p.weekday),t=(+p.hour%24)+(+p.minute)/60,f=h=>{const H12=Math.floor(h)%12||12;return H12+(h%1?':30':'')+(h>=12?'pm':'am')};
+ document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<span class="${i===d?'now':''}">${F[i]}</span><span class="${i===d?'now':''}">${H[i]?f(H[i][0])+' – '+f(H[i][1]):'Closed'}</span>`).join('');
+ const open=H[d]&&t>=H[d][0]&&t<H[d][1];let txt;
+ if(open)txt=`Open now · until ${f(H[d][1])}`;else if(H[d]&&t<H[d][0])txt=`Closed · opens ${f(H[d][0])} today`;else{let n=d,k=0;do{n=(n+1)%7;k++}while(!H[n]&&k<8);txt=`Closed · opens ${F[n]} ${f(H[n][0])}`}
+ ['chip','chip2'].forEach(id=>{const c=document.getElementById(id);if(!open)c.classList.add('off')});
+ document.getElementById('chipT').textContent=txt;document.getElementById('chipT2').textContent=txt})();
+// scissors cursor that snips and leaves a dashed cut line
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ const c=document.getElementById('cur'),A=document.getElementById('cA'),B=document.getElementById('cB'),cv=document.getElementById('trail'),g=cv.getContext('2d');
+ const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
+ let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,pts=[],t=0,snip=0;[A,B].forEach(e=>e.style.transformOrigin='15px 15px');
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;pts.push({x,y,a:1});if(pts.length>60)pts.shift();const el=document.elementFromPoint(x,y);c.classList.toggle('hot',!!(el&&el.closest('a,.tile,.step')))});
+ addEventListener('mousedown',()=>snip=1);addEventListener('mouseup',()=>snip=0);
+ (function l(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;t+=.25;const o=snip?-6:6+Math.sin(t)*7;A.style.transform=`rotate(${-o}deg)`;B.style.transform=`rotate(${o}deg)`;
+  const ang=pts.length>2?Math.atan2(y-pts[pts.length-3].y,x-pts[pts.length-3].x)*57.3:0;
+  c.style.transform=`translate(${cx}px,${cy}px) rotate(${ang+90}deg)`;
+  g.clearRect(0,0,innerWidth,innerHeight);g.setLineDash([6,6]);g.lineWidth=1.5;
+  for(let i=1;i<pts.length;i++){pts[i].a*=.94;g.strokeStyle=`rgba(225,37,27,${pts[i].a*.8})`;g.beginPath();g.moveTo(pts[i-1].x,pts[i-1].y);g.lineTo(pts[i].x,pts[i].y);g.stroke()}
+  pts=pts.filter(p=>p.a>.03);requestAnimationFrame(l)})()})();
 </script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const box=document.getElementById('shears'),mobile=innerWidth<900,ang=document.getElementById('ang');
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,box.clientWidth/box.clientHeight,.1,100);cam.position.set(0,0,mobile?13:12);
+const box=document.getElementById('shears'),mobile=innerWidth<900;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);cam.position.set(0,0,mobile?17:13);
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
-r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;box.appendChild(r.domElement);
+r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.4),mobile?2:2.5));r.setSize(box.clientWidth,box.clientHeight);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;box.appendChild(r.domElement);
 scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
-const k=new THREE.DirectionalLight(0xffffff,2.6);k.position.set(3,5,6);scene.add(k);
-const rl=new THREE.PointLight(0xe1251b,30,16);rl.position.set(-3,-2,4);scene.add(rl);
-const steel=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.85,roughness:.18,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.2});
-const black=new THREE.MeshPhysicalMaterial({color:0x111214,roughness:.35,clearcoat:.8});
-const red=new THREE.MeshPhysicalMaterial({color:0xe1251b,roughness:.3,clearcoat:1});
+const k=new THREE.DirectionalLight(0xffffff,3);k.position.set(3,5,7);scene.add(k);
+const rl=new THREE.PointLight(0xe1251b,35,18);rl.position.set(-4,-2,4);scene.add(rl);
+const steel=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.9,roughness:.14,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:2.4});
+const black=new THREE.MeshPhysicalMaterial({color:0x0c0c0d,roughness:.3,clearcoat:1});
+const red=new THREE.MeshPhysicalMaterial({color:0xe1251b,roughness:.25,clearcoat:1});
 const shears=new THREE.Group();scene.add(shears);
 function half(flip){const g=new THREE.Group();
-  const s=new THREE.Shape();s.moveTo(0,-.12);s.lineTo(3.6,-.02);s.quadraticCurveTo(3.85,.04,3.6,.1);s.lineTo(0,.22);s.quadraticCurveTo(-.25,.05,0,-.12);
-  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:3,curveSegments:24}),steel);blade.position.z=-.03;g.add(blade);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,1.3,24),steel);neck.rotation.z=Math.PI/2+.35;neck.position.set(-.6,-.25,0);g.add(neck);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.48,.11,24,64),black);ring.scale.set(1.2,1,1);ring.position.set(-1.55,-.62,0);g.add(ring);
-  const ins=new THREE.Mesh(new THREE.TorusGeometry(.48,.03,12,64),red);ins.scale.set(1.2,1,1);ins.position.set(-1.55,-.62,.11);g.add(ins);
-  if(flip){g.scale.y=-1;g.position.z=.08}return g}
+  const s=new THREE.Shape();s.moveTo(0,-.14);s.lineTo(4.2,-.02);s.quadraticCurveTo(4.5,.05,4.2,.12);s.lineTo(0,.26);s.quadraticCurveTo(-.3,.06,0,-.14);
+  const bl=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.06,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:32}),steel);bl.position.z=-.04;g.add(bl);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,1.5,32),steel);neck.rotation.z=Math.PI/2+.35;neck.position.set(-.7,-.28,0);g.add(neck);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.56,.13,32,72),black);ring.scale.set(1.25,1,1);ring.position.set(-1.8,-.72,0);g.add(ring);
+  const ins=new THREE.Mesh(new THREE.TorusGeometry(.56,.035,16,72),red);ins.scale.set(1.25,1,1);ins.position.set(-1.8,-.72,.13);g.add(ins);
+  if(flip){g.scale.y=-1;g.position.z=.1}return g}
 const A=half(false),B=half(true);shears.add(A,B);
-const screw=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.3,32),red);screw.rotation.x=Math.PI/2;shears.add(screw);
-// wire outline ghost for the "technical" feel
-const ghost=new THREE.Mesh(new THREE.TorusGeometry(3.4,.004,4,180),new THREE.MeshBasicMaterial({color:0x0d0d0e,transparent:true,opacity:.35}));scene.add(ghost);
-const ghost2=ghost.clone();ghost2.scale.setScalar(.72);scene.add(ghost2);
-shears.scale.setScalar(mobile?.78:.85);shears.position.x=.4;
-const clock=new THREE.Clock();let sy=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function loop(){const t=reduce?1:clock.getElapsedTime();sy+=(Math.min(scrollY/innerHeight,1.4)-sy)*.08;
-  const open=.18+.2*(.5+.5*Math.sin(t*1.6))+sy*.35;
+const screw=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.34,32),red);screw.rotation.x=Math.PI/2;shears.add(screw);
+shears.scale.setScalar(mobile?.62:.9);
+const clock=new THREE.Clock();let sp=0;
+(function loop(){const t=clock.getElapsedTime(),p=(window.SH&&SH.p)||0;sp+=(p-sp)*.1;
+  // open wide at start, snap shut as you scroll (the "cut"), then drift away
+  const close=Math.min(sp/.35,1),open=(1-close)*.9+.04+Math.sin(t*2)*.03*(1-close);
   A.rotation.z=open/2;B.rotation.z=-open/2;
-  shears.rotation.z=-.55+sy*.6+Math.sin(t*.4)*.06;shears.rotation.y=Math.sin(t*.5)*.45+sy*.9;shears.rotation.x=Math.sin(t*.35)*.15;
-  shears.position.y=Math.sin(t*.9)*.1-sy*.6;
-  ghost.rotation.z=t*.1;ghost2.rotation.z=-t*.15;
-  if(ang)ang.textContent=String(Math.round(open*57.3)).padStart(2,'0')+'°';
+  const drift=Math.max((sp-.35)/.65,0);
+  shears.rotation.z=-.08+Math.sin(t*.5)*.04;shears.rotation.y=Math.sin(t*.4)*.3+drift*2.2;shears.rotation.x=Math.sin(t*.3)*.08;
+  shears.position.x=-.6+drift*6;shears.position.y=Math.sin(t*.9)*.08+drift*2;
   r.render(scene,cam);requestAnimationFrame(loop)})();
 addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();r.setSize(box.clientWidth,box.clientHeight)});
 </script>
