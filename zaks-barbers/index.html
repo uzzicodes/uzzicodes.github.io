@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Zak's Barber Shop · East Toowoomba</title>
+<meta name="description" content="Zak's Barber Shop, 182 Hume St, East Toowoomba. Skin fades, beard trims and kids cuts. Open 7 days.">
+<meta name="theme-color" content="#0a1120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1120;--bg2:#101a2e;--cream:#f4efe6;--cream-dim:rgba(244,239,230,.64);
+  --copper:#e5483d;--copper-hi:#ff8a7a;--moss:#2b4f9e;
+  --edge:rgba(241,234,217,.14);--ease:cubic-bezier(.16,1,.3,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--copper-hi);outline-offset:4px;border-radius:6px}
+
+/* background: slow copper + moss glows, fine grain */
+.glow{position:fixed;inset:-15vmax;z-index:-2;filter:blur(90px);opacity:.6;pointer-events:none}
+.glow i{position:absolute;border-radius:50%}
+.glow i:nth-child(1){width:60vmax;height:60vmax;left:-10%;top:-10%;background:radial-gradient(circle,var(--moss),transparent 65%);animation:g1 30s var(--ease) infinite alternate}
+.glow i:nth-child(2){width:45vmax;height:45vmax;right:-5%;top:25%;background:radial-gradient(circle,rgba(229,72,61,.55),transparent 65%);animation:g2 24s var(--ease) infinite alternate}
+@keyframes g1{to{transform:translate(14vmax,12vmax) scale(1.1)}}
+@keyframes g2{to{transform:translate(-12vmax,10vmax) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--edge);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -30px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.glass.in::before{animation:sheen 1.6s .25s var(--ease) forwards}
+@keyframes sheen{to{transform:translateX(120%)}}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0;background:linear-gradient(90deg,var(--moss),var(--copper-hi));z-index:60}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 22px;border-radius:999px}
+.mark{font-family:'DM Serif Display',serif;font-size:1.45rem;line-height:1;letter-spacing:.01em}
+.mark em{color:var(--copper-hi)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.88rem;color:var(--cream-dim)}
+nav ul a:hover{color:var(--cream)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.92rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-copper{background:linear-gradient(135deg,var(--copper-hi),var(--copper));color:#fff;box-shadow:0 10px 30px -12px rgba(229,72,61,.7)}
+.btn-copper:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(229,72,61,.9)}
+.btn-glass{border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.btn-glass:hover{background:rgba(255,255,255,.1)}
+
+/* hero */
+.hero{min-height:100svh;max-width:1300px;margin:0 auto;padding:130px max(6vw,22px) 70px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper-hi)}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(3.3rem,8.6vw,7.8rem);line-height:.94;letter-spacing:-.015em;margin:24px 0 26px}
+h1 em{color:var(--copper-hi)}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.loaded .line>span{transform:none}
+.loaded .line:nth-child(2)>span{transition-delay:.12s}
+.loaded .line:nth-child(3)>span{transition-delay:.24s}
+.lede{max-width:450px;color:var(--cream-dim);font-size:1.07rem;margin-bottom:34px}
+.fu{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.loaded .fu{opacity:1;transform:none}
+.loaded .d1{transition-delay:.45s}.loaded .d2{transition-delay:.6s}.loaded .d3{transition-delay:.75s}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:min(76vh,700px);min-height:420px}
+#razor{position:absolute;inset:-12% -16%;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
+.chip{position:absolute;padding:14px 18px;border-radius:18px;animation:float 6s ease-in-out infinite}
+.chip b{font-family:'DM Serif Display';font-weight:400;font-size:2rem;display:block;line-height:1}
+.chip span{font-size:.75rem;color:var(--cream-dim);letter-spacing:.06em}
+.chip .st{color:var(--copper-hi);letter-spacing:3px;font-size:.75rem}
+.c1{right:2%;bottom:12%}.c2{left:2%;top:14%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--edge);padding:20px 0;overflow:hidden;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee p{font-family:'DM Serif Display';font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);white-space:nowrap;padding-right:3rem;color:var(--cream-dim)}
+.marquee p b{font-style:normal;color:var(--copper);margin:0 1.3rem;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{max-width:1300px;margin:0 auto;padding:clamp(80px,13vw,150px) max(6vw,22px)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-bottom:56px}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.5rem,5.6vw,4.8rem);line-height:1;letter-spacing:-.01em}
+h2 em{color:var(--copper-hi)}
+.head p{color:var(--cream-dim);max-width:420px;justify-self:end}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border-radius:22px;padding:30px 26px}
+.stat b{font-family:'DM Serif Display';font-weight:400;font-size:clamp(2.6rem,4.6vw,3.8rem);line-height:1;display:block;margin-bottom:10px}
+.stat b small{font-size:.5em;color:var(--copper-hi)}
+.stat span{font-size:.85rem;color:var(--cream-dim)}
+
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.svc{border-radius:26px;padding:34px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .6s,transform .8s var(--ease)}
+.svc .no{position:absolute;top:28px;left:34px;font-family:'DM Serif Display';font-style:italic;color:var(--copper-hi);font-size:1.1rem}
+.svc .ico{position:absolute;top:24px;right:28px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;color:var(--copper-hi)}
+.svc .ico svg{width:20px;height:20px}
+.svc h3{font-family:'DM Serif Display';font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05;margin-bottom:8px}
+.svc p{color:var(--cream-dim);max-width:380px}
+.svc.lit{border-color:rgba(255,138,122,.5);transform:translateY(-4px)}
+.note{margin-top:22px;color:var(--cream-dim);font-size:.9rem}
+
+.quotes{border-radius:34px;padding:clamp(36px,7vw,90px);min-height:360px;text-align:center}
+.quote{position:absolute;inset:clamp(36px,7vw,90px) clamp(24px,7vw,90px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.quote.on{opacity:1;transform:none}
+.quote q{font-family:'DM Serif Display';font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1.12;max-width:880px}
+.quote q::before,.quote q::after{color:var(--copper-hi)}
+.quote small{margin-top:22px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
+.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:28px;height:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--copper-hi);transform-origin:0;animation:fill 5s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}}
+
+.visit{display:grid;grid-template-columns:.95fr 1.05fr;gap:16px}
+.hours{border-radius:26px;padding:38px}
+.hours h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:14px 0 24px}
+.hours table{width:100%;border-collapse:collapse;margin-bottom:28px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.95rem}
+.hours td:last-child{text-align:right;color:var(--cream-dim);font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--copper-hi)}
+.hours tr.today td:first-child::after{content:"Today";margin-left:10px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,138,122,.5);padding:2px 8px;border-radius:99px}
+.map{border-radius:26px;min-height:440px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) contrast(.85) sepia(.3) hue-rotate(200deg)}
+
+footer{max-width:1300px;margin:0 auto;padding:44px max(6vw,22px) 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--cream-dim);font-size:.88rem;border-top:1px solid rgba(255,255,255,.08)}
+
+/* mobile action bar */
+.bar{display:none}
+
+/* razor cursor (fine pointers) */
+#cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;width:40px;height:40px;margin:-4px 0 0 -4px}
+#cur svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));transition:transform .35s var(--ease)}
+#cur.hot svg{transform:scale(1.25)}
+.spark{position:fixed;pointer-events:none;z-index:998;width:4px;height:4px;border-radius:50%;background:var(--copper-hi);animation:sp .7s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (hover:hover) and (pointer:fine){*{cursor:none!important}}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  nav{top:10px;padding:8px 8px 8px 18px}
+  nav ul{display:none}
+  nav .btn{min-height:42px;padding:0 16px;font-size:.84rem}
+  .hero{grid-template-columns:1fr;padding:96px 22px 40px;min-height:auto;gap:0}
+  .stage{order:-1;height:44svh;min-height:300px;margin:0 -22px}
+  .chip{padding:10px 14px;border-radius:14px}.chip b{font-size:1.5rem}
+  .c1{right:16px;bottom:6%}.c2{left:16px;top:8%}
+  h1{font-size:clamp(3rem,14.5vw,4.6rem);margin:18px 0 18px}
+  .lede{font-size:1rem;margin-bottom:26px}
+  .cta .btn{flex:1 1 auto}
+  .head,.visit,.services{grid-template-columns:1fr}
+  .head{gap:14px;margin-bottom:34px}.head p{justify-self:start}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:22px 18px;border-radius:18px}
+  .svc{min-height:190px;padding:28px 24px}.svc .no{left:24px;top:22px}.svc .ico{right:20px;top:18px}
+  .quotes{min-height:330px}
+  .hours{padding:28px 22px}
+  .map{min-height:320px}
+  footer{padding-bottom:calc(110px + var(--safe-b));flex-direction:column}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));z-index:55;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .8s var(--ease)}
+  .bar.show{transform:none}
+  .bar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:16px;font-size:.72rem;font-weight:600;color:var(--cream)}
+  .bar a svg{width:20px;height:20px}
+  .bar a.main{background:linear-gradient(135deg,var(--copper-hi),var(--copper));color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .line>span,.fu,.reveal{transform:none!important;opacity:1!important}
+  .bar{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="glass" aria-label="Main">
+  <a href="#" class="mark">Zak's <em>Barber Shop</em></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a href="https://wa.me/61412349198" target="_blank" rel="noopener" class="btn btn-copper">WhatsApp us</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="kicker fu">182 Hume Street · East Toowoomba</span>
+    <h1><span class="line"><span>Toowoomba's</span></span><span class="line"><span><em>favourite</em></span></span><span class="line"><span>chair.</span></span></h1>
+    <p class="lede fu d1">Precise skin fades, real attention to detail and a crew that remembers you. Open seven days a week on Hume Street.</p>
+    <div class="cta fu d2">
+      <a href="https://wa.me/61412349198" target="_blank" rel="noopener" class="btn btn-copper"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Message us</a>
+      <a href="#services" class="btn btn-glass">Services</a>
+    </div>
+  </div>
+  <div class="stage fu d3">
+    <div id="razor" aria-hidden="true"></div>
+    <div class="chip c1 glass in"><span class="st">★★★★★</span><b>4.9</b><span>776 Google reviews</span></div>
+    <div class="chip c2 glass in"><b>7</b><span>days a week</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <p>Skin fades<b>✦</b>Beard trims<b>✦</b>Kids cuts<b>✦</b>Open 7 days<b>✦</b>East Toowoomba<b>✦</b></p>
+  <p>Skin fades<b>✦</b>Beard trims<b>✦</b>Kids cuts<b>✦</b>Open 7 days<b>✦</b>East Toowoomba<b>✦</b></p>
+</div></div>
+
+<section id="about">
+  <div class="head">
+    <h2 class="reveal">776 reviews.<br><em>4.9</em> stars.</h2>
+    <p class="reveal">Locals have trusted the crew for years: patient with kids, precise with fades, and happy to chat or keep it quiet.</p>
+  </div>
+  <div class="stats">
+    <div class="stat glass reveal"><b data-count="4.9">4.9</b><span>Google rating</span></div>
+    <div class="stat glass reveal"><b data-count="776">776</b><span>Google reviews</span></div>
+    <div class="stat glass reveal"><b>7</b><span>Days a week</span></div>
+    <div class="stat glass reveal"><b>Kids</b><span>welcome, every age</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="head">
+    <h2 class="reveal">The <em>chair</em> menu</h2>
+    <p class="reveal">Message us on WhatsApp for prices or to check how busy we are.</p>
+  </div>
+  <div class="services">
+    <article class="svc glass reveal"><span class="no">i.</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 20 3M16 16 4 3"/></svg></span><h3>Haircuts &amp; Fades</h3><p>Skin fades, tapers and classic cuts with a crisp finish.</p></article>
+    <article class="svc glass reveal"><span class="no">ii.</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8c3 0 4 2 8 2s5-2 8-2M6 12c2 4 4 6 6 6s4-2 6-6"/></svg></span><h3>Beard Trims</h3><p>Shaped, lined up and tidied, so your beard looks deliberate.</p></article>
+    <article class="svc glass reveal"><span class="no">iii.</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c2-1 3 1 5 0s3-1 5 0 3 1 6 0M6 9c0-2 2-4 6-4s6 2 6 4"/></svg></span><h3>Detailed Fades</h3><p>Intricate, precise skin fades done with real craftsmanship.</p></article>
+    <article class="svc glass reveal"><span class="no">iv.</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="11" r="7"/><path d="M8 20h8"/></svg></span><h3>Kids Cuts</h3><p>Patient and gentle with little ones, from their very first haircut.</p></article>
+  </div>
+  <p class="note">Full price list coming soon.</p>
+</section>
+
+<section id="reviews">
+  <div class="quotes glass reveal" aria-live="polite">
+    <div class="quote on"><q>The crew continue to impress me.</q><small>Google review</small></div>
+    <div class="quote"><q>Love the intricate detail and craftsmanship.</q><small>Google review</small></div>
+    <div class="quote"><q>The cuts look great too!</q><small>Google review</small></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="hours glass reveal">
+    <span class="kicker">Visit</span>
+    <h2>182 Hume Street,<br><em>East Toowoomba</em></h2>
+    <table id="hours"><tr><td>Monday</td><td>9:00 – 18:00</td></tr><tr><td>Tuesday</td><td>9:00 – 18:00</td></tr><tr><td>Wednesday</td><td>9:00 – 18:00</td></tr><tr><td>Thursday</td><td>9:00 – 18:00</td></tr><tr><td>Friday</td><td>9:00 – 18:00</td></tr><tr><td>Saturday</td><td>10:00 – 15:00</td></tr><tr><td>Sunday</td><td>10:00 – 15:00</td></tr></table>
+    <div class="cta">
+      <a class="btn btn-copper" target="_blank" rel="noopener" href="https://wa.me/61412349198">WhatsApp</a>
+      <a class="btn btn-glass" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Zak%27s+Barber+Shop+182+Hume+St+East+Toowoomba+QLD+4350">Directions</a>
+    </div>
+  </div>
+  <div class="map glass reveal"><iframe loading="lazy" title="Map to Zak's Barber Shop" src="https://maps.google.com/maps?q=Zak's%20Barber%20Shop%2C%20182%20Hume%20St%2C%20East%20Toowoomba%20QLD%204350&z=16&output=embed"></iframe></div>
+</section>
+
+<footer>
+  <span class="mark">Zak's <em>Barber Shop</em></span>
+  <span>182 Hume St, East Toowoomba QLD 4350 · 0412 349 198</span>
+  <span>© 2026 Zak's Barber Shop</span>
+</footer>
+
+<div class="bar glass" id="bar">
+  <a href="tel:+61412349198"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+  <a class="main" href="https://wa.me/61412349198" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Zak%27s+Barber+Shop+182+Hume+St+East+Toowoomba+QLD+4350" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+</div>
+
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 40 40">
+  <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#f6f3ec"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient>
+  <linearGradient id="cp" x1="0" x2="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#a32c22"/></linearGradient></defs>
+  <g id="cb"><path d="M3 3 L19 10 L17 14 L4 6 Z" fill="url(#st)"/><path d="M3 3 L19 10" stroke="#fff" stroke-width=".8"/></g>
+  <rect x="17" y="10" width="20" height="5" rx="2.5" transform="rotate(28 17 10)" fill="url(#cp)"/>
+  <circle cx="18" cy="12" r="1.6" fill="#f1ead9"/>
+</svg></div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+const bar=document.getElementById('progress'),mbar=document.getElementById('bar');
+addEventListener('scroll',()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);bar.style.transform=`scaleX(${p})`;mbar.classList.toggle('show',scrollY>innerHeight*.35)},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+function countUp(el){if(reduce)return;const t=+el.dataset.count,dec=t%1?1:0;let s=null;
+  const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1500,1);el.textContent=(t*(1-Math.pow(1-p,4))).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+const svcs=[...document.querySelectorAll('.svc')];
+addEventListener('scroll',()=>svcs.forEach(c=>{const r=c.getBoundingClientRect(),m=r.top+r.height/2;c.classList.toggle('lit',m>innerHeight*.28&&m<innerHeight*.72)}),{passive:true});
+
+const qs=[...document.querySelectorAll('.quote')],ds=[...document.querySelectorAll('.dots i')];let qi=0;
+setInterval(()=>{qs[qi].classList.remove('on');ds[qi].classList.remove('on');qi=(qi+1)%qs.length;qs[qi].classList.add('on');void ds[qi].offsetWidth;ds[qi].classList.add('on')},5000);
+document.querySelectorAll('#hours tr')[(new Date().getDay()+6)%7].classList.add('today');
+
+// razor cursor: tilts with movement direction, copper sparks on click
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const c=document.getElementById('cur'),svg=c.querySelector('svg');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,px=x,tilt=0;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const el=document.elementFromPoint(x,y);c.classList.toggle('hot',!!(el&&el.closest('a,button,.svc,.stat')))});
+  addEventListener('mousedown',()=>{for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';
+    const a=Math.random()*6.28,d=18+Math.random()*22;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),700)}});
+  (function loop(){cx+=(x-cx)*.3;cy+=(y-cy)*.3;tilt+=(((cx-px)*1.2)-tilt)*.12;px=cx;
+    c.style.transform=`translate(${cx}px,${cy}px) rotate(${Math.max(-25,Math.min(25,tilt))}deg)`;requestAnimationFrame(loop)})();
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const box=document.getElementById('razor'),mobile=innerWidth<900;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,box.clientWidth/box.clientHeight,.1,100);
+cam.position.set(0,.3,13);cam.lookAt(0,0,0);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio*(mobile?1:1.5),mobile?2:3));r.setSize(box.clientWidth,box.clientHeight);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
+box.appendChild(r.domElement);
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xfff2e6,2.2);key.position.set(4,6,6);scene.add(key);
+const redL=new THREE.PointLight(0xe5483d,30,16);redL.position.set(-3.5,1.5,3);scene.add(redL);
+const blueL=new THREE.PointLight(0x4a7bd8,30,16);blueL.position.set(3.5,-2,3);scene.add(blueL);
+const pole=new THREE.Group();scene.add(pole);
+const cv=document.createElement('canvas');cv.width=cv.height=2048;const g=cv.getContext('2d');
+g.fillStyle='#f4efe6';g.fillRect(0,0,2048,2048);
+const cols=['#d8352b','#f4efe6','#2b56b8','#f4efe6'],w=256;
+for(let i=-8;i<16;i++){const x=i*w;g.fillStyle=cols[((i%4)+4)%4];g.beginPath();g.moveTo(x,0);g.lineTo(x+w,0);g.lineTo(x+w-2048,2048);g.lineTo(x-2048,2048);g.fill()}
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1,2);
+tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=r.capabilities.getMaxAnisotropy();
+pole.add(new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,4.2,128,1,true),new THREE.MeshPhysicalMaterial({map:tex,roughness:.35,clearcoat:.5})));
+pole.add(new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,4.3,128,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:.3,roughness:.03,ior:1.5,transparent:true,opacity:.3,clearcoat:1,side:THREE.DoubleSide})));
+const chrome=new THREE.MeshPhysicalMaterial({color:0xe6e9ee,metalness:1,roughness:.12,clearcoat:.6});
+const cap=top=>{const p=[[0,0],[.98,0],[1.03,.07],[1.03,.26],[.92,.36],[.95,.44],[.74,.56]];
+  (top?[[.56,.78],[.5,.94],[.64,1.14],[.56,1.36],[.3,1.5],[0,1.53]]:[[.52,.68],[0,.7]]).forEach(q=>p.push(q));
+  return new THREE.Mesh(new THREE.LatheGeometry(p.map(([a,b])=>new THREE.Vector2(a,b)),128),chrome)};
+const tc=cap(true);tc.position.y=2.15;pole.add(tc);
+const bc=cap(false);bc.rotation.x=Math.PI;bc.position.y=-2.15;pole.add(bc);
+const arm=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.5,32),chrome);arm.rotation.z=Math.PI/2;arm.position.set(-1.25,0,-.2);pole.add(arm);
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.08,48),chrome);plate.rotation.z=Math.PI/2;plate.position.set(-2,0,-.2);pole.add(plate);
+pole.scale.setScalar(mobile?.82:.9);
+const N=mobile?70:130,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),sp=[];
+for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*8;pp[i*3+1]=(Math.random()-.5)*7;pp[i*3+2]=(Math.random()-.5)*4-1;sp.push(.1+Math.random()*.3)}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dc=document.createElement('canvas');dc.width=dc.height=64;const dg=dc.getContext('2d');
+const rg=dg.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(255,255,255,0)');dg.fillStyle=rg;dg.fillRect(0,0,64,64);
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.08,map:new THREE.CanvasTexture(dc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.7}));scene.add(dust);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clock=new THREE.Clock();let sy=0;
+(function loop(){
+  const t=reduce?0:clock.getElapsedTime();sy+=(Math.min(scrollY/innerHeight,1.4)-sy)*.08;
+  tex.offset.y=-t*.18-sy*1.4;
+  pole.rotation.z=-.14+Math.sin(t*.5)*.03+sy*.25;
+  pole.rotation.y=.45+Math.sin(t*.35)*.3+sy*1.1;
+  pole.position.y=Math.sin(t*.9)*.1-sy*.7;
+  const a=pg.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=sp[i]*.004;if(a[i*3+1]>3.5)a[i*3+1]=-3.5}
+  pg.attributes.position.needsUpdate=true;dust.rotation.y=t*.03;
+  r.render(scene,cam);requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();r.setSize(box.clientWidth,box.clientHeight)});
+</script>
+</body>
+</html>
